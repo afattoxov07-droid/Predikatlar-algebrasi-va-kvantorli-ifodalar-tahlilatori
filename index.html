@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Predikatlar Algebrasi va Kvantorli Ifodalar Tahlilatori</title>
+    <title>Predikatlar Algebrasi va Kvantorli Ifodalar Tahlilatori PRO</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
@@ -20,40 +20,16 @@
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
                         mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            900: '#312e81',
-                        }
                     }
                 }
             }
         }
     </script>
     <style>
-        .math-symbol {
-            font-family: 'JetBrains Mono', monospace;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.4);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(148, 163, 184, 0.7);
-        }
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
         @media print {
             .no-print { display: none !important; }
             body { background: white !important; color: black !important; }
@@ -62,38 +38,78 @@
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
-    <!-- Toast Notification Container (Alert o'rniga) -->
+    <!-- Toast Notification Container -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- Header -->
-    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200 dark:border-slate-800">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+    <header class="sticky top-0 z-40 backdrop-blur-md bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 font-mono text-xl font-bold select-none">
-                    ∀∃
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 font-mono text-lg font-extrabold select-none">
+                    ∀∃!
                 </div>
                 <div>
                     <div class="flex items-center gap-2">
-                        <span class="text-xs font-semibold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
-                            Loyiha #15 • Matematik Mantiq
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                            Loyiha #15 • PRO Versiya
                         </span>
+                        <span class="hidden md:inline text-xs text-slate-400">Diskret Tuzilmalar va Matematik Mantiq</span>
                     </div>
-                    <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight mt-0.5">
-                        Predikatlar algebrasi va kvantorli ifodalar tahlilatori
+                    <h1 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-tight mt-0.5">
+                        Predikatlar Algebrasi va Kvantorli Ifodalar Tahlilatori PRO
                     </h1>
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 no-print">
-                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
-                    <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline">Hisobotni chop etish</span>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+                <!-- Talaba / Muallif maydoni (Hisobot uchun) -->
+                <div class="hidden xl:flex items-center bg-slate-100 dark:bg-slate-800 rounded-xl px-2.5 py-1.5 border border-slate-200 dark:border-slate-700">
+                    <i data-lucide="user" class="w-3.5 h-3.5 text-slate-400 mr-1.5"></i>
+                    <input id="author-name" type="text" placeholder="Talaba F.I.Sh (Hisobot uchun)" class="bg-transparent text-xs outline-none w-44 text-slate-700 dark:text-slate-200 placeholder-slate-400">
+                </div>
+
+                <button onclick="exportTxtReport()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition" title="Barcha tahlillarni .txt fayl sifatida yuklab olish">
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Hisobot (.txt)</span>
                 </button>
-                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Mavzuni o'zgartirish">
+
+                <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Chop etish / PDF">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">Chop etish</span>
+                </button>
+
+                <button id="sound-toggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Tovushli effektlarni yoqish/o'chirish">
+                    <i id="sound-icon-on" data-lucide="volume-2" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
+                    <i id="sound-icon-off" data-lucide="volume-x" class="w-4 h-4 hidden text-slate-400"></i>
+                </button>
+
+                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Tungi / Kunduzgi rejim">
                     <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
                     <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
                 </button>
             </div>
+        </div>
+
+        <!-- Asosiy Rejimlar Navigatsiyasi (Workspace Tabs) -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-t border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/50 no-print">
+            <nav class="flex overflow-x-auto gap-1 py-1.5 text-xs font-semibold">
+                <button onclick="switchMainMode('analyzer')" id="nav-analyzer" class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white shadow-sm flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                    1. Asosiy Tahlilator (∀, ∃, ∃!)
+                </button>
+                <button onclick="switchMainMode('relations')" id="nav-relations" class="px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="grid" class="w-3.5 h-3.5"></i>
+                    2. Binar Munosabatlar Xossalari
+                </button>
+                <button onclick="switchMainMode('comparator')" id="nav-comparator" class="px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="scale" class="w-3.5 h-3.5"></i>
+                    3. Teng Kuchlilik & De Morgan (F₁ ≡ F₂)
+                </button>
+                <button onclick="switchMainMode('quiz')" id="nav-quiz" class="px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center gap-1.5 shrink-0 transition">
+                    <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                    4. Interaktiv Bilim Sinovi (Mashq)
+                </button>
+            </nav>
         </div>
     </header>
 
@@ -101,407 +117,551 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
         <!-- Tayyor Akademik Misollar Paneli -->
-        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 sm:p-5 shadow-sm no-print">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm no-print">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2">
                     <i data-lucide="sparkles" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-                    <h2 class="text-sm font-bold text-slate-900 dark:text-white">Tayyor akademik misollar (Bir bosishda yuklash)</h2>
+                    <h2 class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">Akademik Presets (Tayyor teoremalar va mantiqiy tuzoqlar)</h2>
                 </div>
-                <span class="text-xs text-slate-500 dark:text-slate-400">To'plam, predikatlar va kvantorli formulani avtomatik sozlaydi</span>
+                <span class="text-[11px] text-slate-500 dark:text-slate-400">Bir bosishda muhokama sohasi, predikatlar va kvantorli formulani yuklaydi</span>
             </div>
-            <div id="presets-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-                <!-- JS orqali to'ldiriladi -->
-            </div>
+            <div id="presets-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5"></div>
         </section>
 
-        <!-- 1-QADAM: Predikatlar va Muhokama Sohasi (M) -->
+        <!-- CORE GRID: Chapda Muhokama Sohasi & Predikatlar, O'ngda Tanlangan Rejim -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             
-            <!-- Chap ustun: M to'plam va Predikatlarni aniqlash -->
-            <div class="lg:col-span-5 space-y-6">
+            <!-- CHAP USTUN (5 cols): Muhokama Sohasi (M) va 1-/2-o'rinli Predikatlar -->
+            <div class="lg:col-span-5 space-y-5">
                 
-                <!-- Muhokama sohasi (M) -->
+                <!-- 1. Muhokama Sohasi (M) -->
                 <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <h2 class="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">1</span>
-                            Muhokama sohasi (M to'plam)
+                    <div class="flex items-center justify-between mb-2.5">
+                        <h2 class="text-sm sm:text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">M</span>
+                            Muhokama sohasi (Domain M)
                         </h2>
-                        <span id="domain-cardinality" class="text-xs font-mono font-semibold px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-                            |M| = 6
-                        </span>
-                    </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mb-3">
-                        O'zgaruvchilar qiymat qabul qiladigan chekli <span class="font-mono font-semibold">M</span> to'plam elementlarini vergul bilan ajratib kiriting:
-                    </p>
-                    <div class="flex gap-2">
-                        <div class="relative flex-1">
-                            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">M = {</span>
-                            <input id="domain-input" type="text" value="1, 2, 3, 4, 5, 6" 
-                                class="w-full pl-14 pr-6 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 font-mono text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
-                            <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">}</span>
+                        <div id="domain-stats" class="flex items-center gap-1.5 text-[11px] font-mono">
+                            <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">|M|=6</span>
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">|M×M|=36</span>
                         </div>
                     </div>
 
-                    <!-- Tezkor to'plam shablonlari -->
+                    <div class="relative">
+                        <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">M = {</span>
+                        <input id="domain-input" type="text" value="1, 2, 3, 4, 5, 6" 
+                            class="w-full pl-14 pr-6 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none transition">
+                        <span class="absolute right-3 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400">}</span>
+                    </div>
+
+                    <div id="domain-minmax" class="mt-2 text-[11px] font-mono text-slate-500 dark:text-slate-400 flex justify-between">
+                        <span>min(M) = 1, max(M) = 6</span>
+                        <span>Chekli diskret to'plam</span>
+                    </div>
+
+                    <!-- Tezkor M shablonlari -->
                     <div class="flex flex-wrap gap-1.5 mt-3 no-print">
-                        <button onclick="setDomain('1, 2, 3, 4, 5, 6')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition font-mono">{1..6}</button>
-                        <button onclick="setDomain('-3, -2, -1, 0, 1, 2, 3')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition font-mono">{-3..3}</button>
-                        <button onclick="setDomain('1, 2, 3, 4, 5, 6, 7, 8, 9, 10')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition font-mono">{1..10}</button>
-                        <button onclick="setDomain('2, 3, 5, 7, 11, 13')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300 transition font-mono">Tub sonlar</button>
+                        <button onclick="setDomain('1, 2, 3, 4, 5, 6')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 transition font-mono">Natural {1..6}</button>
+                        <button onclick="setDomain('-3, -2, -1, 0, 1, 2, 3')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 transition font-mono">Butun {-3..3}</button>
+                        <button onclick="setDomain('1, 2, 3, 4, 5, 6, 7, 8, 9, 10')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 transition font-mono">{1..10}</button>
+                        <button onclick="setDomain('2, 3, 5, 7, 11, 13')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 transition font-mono">Tub sonlar</button>
+                        <button onclick="setDomain('1, 2, 3, 4, 6, 12')" class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-100 hover:text-indigo-700 dark:bg-slate-800 dark:hover:bg-indigo-950 dark:hover:text-indigo-300 transition font-mono">12 bo'luvchilari</button>
                     </div>
                 </section>
 
-                <!-- Bir va Ikki o'rinli Predikatlar -->
-                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                <!-- 2. Ko'p o'rinli Predikatlar Laboratoriyasi -->
+                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-3.5">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-                            <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center font-bold">2</span>
-                            Predikatlarni aniqlash
+                        <h2 class="text-sm sm:text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+                            <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">P</span>
+                            Predikatlar Laboratoriyasi
                         </h2>
-                        <span class="text-xs text-slate-500 dark:text-slate-400">JS / Matematik sintaksis</span>
+                        <span class="text-[11px] font-mono text-slate-400">1- va 2-o'rinli</span>
                     </div>
 
-                    <!-- Bir o'rinli predikat P(x) -->
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-2">
+                    <!-- P(x) -->
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-                                Bir o'rinli predikat: P(x)
-                            </label>
-                            <span class="text-[11px] font-mono text-slate-400">x ∈ M</span>
+                            <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Bir o'rinli: P(x)</span>
+                            <span id="badge-class-p" class="text-[10px] font-mono px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold">Bajariluvchi</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="font-mono text-sm font-semibold text-slate-600 dark:text-slate-300">P(x) ⇔</span>
-                            <input id="pred-p" type="text" value="x % 2 === 0" placeholder="Masalan: x % 2 === 0"
-                                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <span class="font-mono text-xs font-bold text-slate-500">P(x) ⇔</span>
+                            <input id="pred-p" type="text" value="x % 2 === 0" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
-                        <div class="flex flex-wrap gap-1 pt-1 no-print">
-                            <button onclick="setPred('pred-p', 'x % 2 === 0')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">Juft son</button>
-                            <button onclick="setPred('pred-p', 'isPrime(x)')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">isPrime(x)</button>
-                            <button onclick="setPred('pred-p', 'x > 3')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">x > 3</button>
-                            <button onclick="setPred('pred-p', 'x * x <= 16')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">x² ≤ 16</button>
+                        <div class="flex flex-wrap gap-1 pt-0.5 no-print">
+                            <button onclick="setPred('pred-p', 'x % 2 === 0')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">Juft</button>
+                            <button onclick="setPred('pred-p', 'isPrime(x)')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">isPrime(x)</button>
+                            <button onclick="setPred('pred-p', 'x > 3')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">x > 3</button>
+                            <button onclick="setPred('pred-p', 'x^2 <= 16')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-indigo-400">x² ≤ 16</button>
                         </div>
                     </div>
 
-                    <!-- Bir o'rinli predikat Q(x) -->
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-2">
+                    <!-- Q(x) -->
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
-                                Bir o'rinli predikat: Q(x)
-                            </label>
-                            <span class="text-[11px] font-mono text-slate-400">x ∈ M</span>
+                            <span class="text-xs font-bold text-violet-600 dark:text-violet-400">Bir o'rinli: Q(x)</span>
+                            <span id="badge-class-q" class="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-100 dark:bg-violet-950 text-violet-700 dark:text-violet-300 font-semibold">Bajariluvchi</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="font-mono text-sm font-semibold text-slate-600 dark:text-slate-300">Q(x) ⇔</span>
-                            <input id="pred-q" type="text" value="x > 2" placeholder="Masalan: x > 2"
-                                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <span class="font-mono text-xs font-bold text-slate-500">Q(x) ⇔</span>
+                            <input id="pred-q" type="text" value="x > 2" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
-                        <div class="flex flex-wrap gap-1 pt-1 no-print">
-                            <button onclick="setPred('pred-q', 'x > 2')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-violet-400">x > 2</button>
-                            <button onclick="setPred('pred-q', 'x % 3 === 0')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-violet-400">3 ga karrali</button>
-                            <button onclick="setPred('pred-q', 'x >= 1')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-violet-400">x ≥ 1</button>
+                        <div class="flex flex-wrap gap-1 pt-0.5 no-print">
+                            <button onclick="setPred('pred-q', 'x > 2')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-violet-400">x > 2</button>
+                            <button onclick="setPred('pred-q', 'x mod 3 = 0')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-violet-400">x mod 3 = 0</button>
+                            <button onclick="setPred('pred-q', 'isOdd(x)')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-violet-400">isOdd(x)</button>
                         </div>
                     </div>
 
-                    <!-- Ikki o'rinli predikat B(x, y) -->
-                    <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-2">
+                    <!-- B(x, y) -->
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
                         <div class="flex items-center justify-between">
-                            <label class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
-                                Ikki o'rinli predikat: B(x, y)
-                            </label>
-                            <span class="text-[11px] font-mono text-slate-400">(x, y) ∈ M × M</span>
+                            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">Ikki o'rinli: B(x, y)</span>
+                            <span id="badge-class-b" class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-semibold">Bajariluvchi</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="font-mono text-sm font-semibold text-slate-600 dark:text-slate-300">B(x,y) ⇔</span>
-                            <input id="pred-b" type="text" value="x + y === 7" placeholder="Masalan: x + y === 7"
-                                class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                            <span class="font-mono text-xs font-bold text-slate-500">B(x,y) ⇔</span>
+                            <input id="pred-b" type="text" value="x + y = 7" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
                         </div>
-                        <div class="flex flex-wrap gap-1 pt-1 no-print">
-                            <button onclick="setPred('pred-b', 'x + y === 7')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">x + y = 7</button>
-                            <button onclick="setPred('pred-b', 'x < y')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">x < y</button>
-                            <button onclick="setPred('pred-b', 'divides(x, y)')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">x | y (bo'linadi)</button>
-                            <button onclick="setPred('pred-b', 'x * y >= x + y')" class="text-[11px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">x·y ≥ x+y</button>
+                        <div class="flex flex-wrap gap-1 pt-0.5 no-print">
+                            <button onclick="setPred('pred-b', 'x + y = 7')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">x + y = 7</button>
+                            <button onclick="setPred('pred-b', 'x < y')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">x < y</button>
+                            <button onclick="setPred('pred-b', 'divides(x, y)')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">x | y</button>
+                            <button onclick="setPred('pred-b', 'gcd(x, y) = 1')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-emerald-400">EKUB(x,y)=1</button>
                         </div>
                     </div>
 
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 bg-indigo-50/60 dark:bg-indigo-950/30 p-2.5 rounded-xl border border-indigo-100 dark:border-indigo-900/50">
-                        <span class="font-semibold text-indigo-700 dark:text-indigo-300">Yordamchi funksiyalar:</span> 
-                        <code class="font-mono">isPrime(x)</code> (tub), 
-                        <code class="font-mono">isEven(x)</code> (juft), 
-                        <code class="font-mono">isOdd(x)</code> (toq), 
-                        <code class="font-mono">divides(x, y)</code> (y soni x ga qoldiqsiz bo'linadi). Oddiy <code class="font-mono">=</code> belgisi ham tenglik sifatida tushuniladi.
+                    <!-- R(x, y) -->
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-600 dark:text-amber-400">Ikki o'rinli: R(x, y)</span>
+                            <span id="badge-class-r" class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-700 dark:text-amber-300 font-semibold">Bajariluvchi</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-mono text-xs font-bold text-slate-500">R(x,y) ⇔</span>
+                            <input id="pred-r" type="text" value="x <= y" class="flex-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 font-mono text-xs sm:text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
+                        </div>
+                        <div class="flex flex-wrap gap-1 pt-0.5 no-print">
+                            <button onclick="setPred('pred-r', 'x <= y')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-amber-400">x ≤ y</button>
+                            <button onclick="setPred('pred-r', 'Math.abs(x - y) <= 1')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-amber-400">|x - y| ≤ 1</button>
+                            <button onclick="setPred('pred-r', '(x - y) mod 2 = 0')" class="text-[10px] px-2 py-0.5 rounded bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-mono hover:border-amber-400">x ≡ y (mod 2)</button>
+                        </div>
                     </div>
 
-                    <button onclick="evaluateAll()" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99] no-print">
-                        <i data-lucide="play" class="w-4 h-4"></i>
-                        Predikatlar va Kvantorlarni Hisoblash
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 bg-indigo-50/70 dark:bg-indigo-950/30 p-2.5 rounded-xl border border-indigo-100 dark:border-indigo-900/50 leading-relaxed">
+                        <strong class="text-indigo-700 dark:text-indigo-300">Qo'llab-quvvatlanadi:</strong> 
+                        <code class="font-mono">^</code> (daraja), <code class="font-mono">mod</code>, <code class="font-mono">=</code>, <code class="font-mono">!=</code>, <code class="font-mono">and/or/not</code>, <code class="font-mono">isPrime(x)</code>, <code class="font-mono">divides(x,y)</code>, <code class="font-mono">gcd(x,y)</code>.
+                    </div>
+
+                    <button onclick="evaluateAll(true)" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 flex items-center justify-center gap-2 transition active:scale-[0.99] no-print">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        Barcha Predikatlar va Kvantorlarni Hisoblash
                     </button>
                 </section>
             </div>
 
-            <!-- O'ng ustun: To'g'rilik Sohalari va Kvantor Tahlilatori -->
+            <!-- O'NG USTUN (7 cols): Dinamik ishchi maydon -->
             <div class="lg:col-span-7 space-y-6">
 
-                <!-- 2-QADAM: To'g'rilik Sohalari (Truth Domains) -->
-                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <h2 class="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-                            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">3</span>
-                            Predikatlarning to'g'rilik sohalari (I<sub>P</sub>, I<sub>Q</sub>, I<sub>B</sub>)
-                        </h2>
-                        <!-- Tab switcher -->
-                        <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium no-print">
-                            <button id="tab-unary-btn" onclick="switchTruthTab('unary')" class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">
-                                Bir o'rinli: P(x), Q(x)
+                <!-- ========================================================= -->
+                <!-- REJIM 1: ASOSIY TAHLILATOR & TO'G'RILIK SOHALARI          -->
+                <!-- ========================================================= -->
+                <div id="mode-analyzer" class="space-y-6">
+                    
+                    <!-- To'g'rilik Sohalari va Matritsalar -->
+                    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h2 class="text-sm sm:text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+                                <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center font-bold">I</span>
+                                To'g'rilik sohalari va 2D Rostlik Matritsalari
+                            </h2>
+                            <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 text-xs font-medium no-print">
+                                <button id="tab-unary-btn" onclick="switchTruthTab('unary')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">
+                                    P(x), Q(x)
+                                </button>
+                                <button id="tab-binary-b-btn" onclick="switchTruthTab('binary-b')" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                                    Matritsa B(x,y)
+                                </button>
+                                <button id="tab-binary-r-btn" onclick="switchTruthTab('binary-r')" class="px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+                                    Matritsa R(x,y)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Unary View -->
+                        <div id="view-unary" class="space-y-3.5">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                                <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60">
+                                    <div class="text-[11px] font-semibold text-indigo-800 dark:text-indigo-300">P(x) to'g'rilik sohasi (I<sub>P</sub> ⊆ M):</div>
+                                    <div id="truth-set-p" class="font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5 break-words">I_P = { 2, 4, 6 }</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-900/60">
+                                    <div class="text-[11px] font-semibold text-violet-800 dark:text-violet-300">Q(x) to'g'rilik sohasi (I<sub>Q</sub> ⊆ M):</div>
+                                    <div id="truth-set-q" class="font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-0.5 break-words">I_Q = { 3, 4, 5, 6 }</div>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 max-h-60">
+                                <table class="w-full text-left border-collapse text-xs font-mono">
+                                    <thead class="sticky top-0 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                                        <tr>
+                                            <th class="py-2 px-3 border-b border-slate-200 dark:border-slate-700">x ∈ M</th>
+                                            <th class="py-2 px-3 border-b border-slate-200 dark:border-slate-700">P(x)</th>
+                                            <th class="py-2 px-3 border-b border-slate-200 dark:border-slate-700">Q(x)</th>
+                                            <th class="py-2 px-3 border-b border-slate-200 dark:border-slate-700">P(x) ∧ Q(x)</th>
+                                            <th class="py-2 px-3 border-b border-slate-200 dark:border-slate-700">P(x) → Q(x)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="unary-table-body" class="divide-y divide-slate-200 dark:divide-slate-800"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Binary B(x,y) View -->
+                        <div id="view-binary-b" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">B(x, y) to'g'rilik sohasi I<sub>B</sub> ⊆ M × M:</span>
+                                    <span id="binary-b-count" class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">|I_B| = 6</span>
+                                </div>
+                                <div id="truth-set-b" class="font-mono text-xs font-bold text-slate-900 dark:text-white max-h-20 overflow-y-auto"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                <span>Matritsa M<sub>B</sub> (Qator: <strong>x</strong>, Ustun: <strong>y</strong>) • <span id="hover-info-b" class="font-mono text-emerald-600 dark:text-emerald-400">Katak ustiga boring</span></span>
+                            </div>
+                            <div id="binary-matrix-b-container" class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"></div>
+                        </div>
+
+                        <!-- Binary R(x,y) View -->
+                        <div id="view-binary-r" class="hidden space-y-3">
+                            <div class="p-3 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/70 dark:border-amber-900/60">
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-xs font-semibold text-amber-800 dark:text-amber-300">R(x, y) to'g'rilik sohasi I<sub>R</sub> ⊆ M × M:</span>
+                                    <span id="binary-r-count" class="text-xs font-mono font-bold text-amber-700 dark:text-amber-300">|I_R| = 21</span>
+                                </div>
+                                <div id="truth-set-r" class="font-mono text-xs font-bold text-slate-900 dark:text-white max-h-20 overflow-y-auto"></div>
+                            </div>
+                            <div class="flex items-center justify-between text-[11px] text-slate-500">
+                                <span>Matritsa M<sub>R</sub> (Qator: <strong>x</strong>, Ustun: <strong>y</strong>) • <span id="hover-info-r" class="font-mono text-amber-600 dark:text-amber-400">Katak ustiga boring</span></span>
+                            </div>
+                            <div id="binary-matrix-r-container" class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800"></div>
+                        </div>
+                    </section>
+
+                    <!-- Kvantorli Ifoda Tahlilatori -->
+                    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h2 class="text-sm sm:text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+                                <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">∀∃</span>
+                                Kvantorli Mantiqiy Ifoda Tahlilatori
+                            </h2>
+                            <span class="text-[11px] font-mono text-slate-500">∀ (Ixtiyoriylik), ∃ (Mavjudlik), ∃! (Yagona)</span>
+                        </div>
+
+                        <!-- Virtual Mantiqiy Klaviatura -->
+                        <div class="flex flex-wrap gap-1.5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 no-print">
+                            <button onclick="insertSymbol('∀x ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-50 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700">∀x</button>
+                            <button onclick="insertSymbol('∃x ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-50 font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700">∃x</button>
+                            <button onclick="insertSymbol('∃!x ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-50 font-mono text-xs font-bold text-purple-600 dark:text-purple-400 border border-slate-200 dark:border-slate-700" title="Yagona mavjudlik kvantori">∃!x</button>
+                            <button onclick="insertSymbol('∀y ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 hover:bg-violet-50 font-mono text-xs font-bold text-violet-600 dark:text-violet-400 border border-slate-200 dark:border-slate-700">∀y</button>
+                            <button onclick="insertSymbol('∃y ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 hover:bg-violet-50 font-mono text-xs font-bold text-violet-600 dark:text-violet-400 border border-slate-200 dark:border-slate-700">∃y</button>
+                            <button onclick="insertSymbol('∃!y ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 hover:bg-violet-50 font-mono text-xs font-bold text-purple-600 dark:text-purple-400 border border-slate-200 dark:border-slate-700">∃!y</button>
+                            <div class="w-px h-6 bg-slate-300 dark:bg-slate-700 self-center"></div>
+                            <button onclick="insertSymbol('P(x)')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-semibold border border-slate-200 dark:border-slate-700">P(x)</button>
+                            <button onclick="insertSymbol('Q(x)')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-semibold border border-slate-200 dark:border-slate-700">Q(x)</button>
+                            <button onclick="insertSymbol('B(x, y)')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 border border-slate-200 dark:border-slate-700">B(x,y)</button>
+                            <button onclick="insertSymbol('R(x, y)')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-semibold text-amber-600 dark:text-amber-400 border border-slate-200 dark:border-slate-700">R(x,y)</button>
+                            <div class="w-px h-6 bg-slate-300 dark:bg-slate-700 self-center"></div>
+                            <button onclick="insertSymbol('¬')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-bold text-rose-600 border border-slate-200 dark:border-slate-700">¬</button>
+                            <button onclick="insertSymbol(' ∧ ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-bold border border-slate-200 dark:border-slate-700">∧</button>
+                            <button onclick="insertSymbol(' ∨ ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-bold border border-slate-200 dark:border-slate-700">∨</button>
+                            <button onclick="insertSymbol(' → ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-bold border border-slate-200 dark:border-slate-700">→</button>
+                            <button onclick="insertSymbol(' ↔ ')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-bold border border-slate-200 dark:border-slate-700">↔</button>
+                            <button onclick="insertSymbol('(')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-bold border border-slate-200 dark:border-slate-700">(</button>
+                            <button onclick="insertSymbol(')')" class="px-2 py-1 rounded-lg bg-white dark:bg-slate-900 font-mono text-xs font-bold border border-slate-200 dark:border-slate-700">)</button>
+                        </div>
+
+                        <!-- Formula Input -->
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="relative flex-1">
+                                <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-violet-600 dark:text-violet-400">F =</span>
+                                <input id="quantifier-formula" type="text" value="∀x ∃!y B(x, y)" placeholder="Masalan: ∀x (P(x) → Q(x)) yoki ∀x ∃!y B(x, y)"
+                                    class="w-full pl-12 pr-4 py-2.5 rounded-xl border-2 border-indigo-200 dark:border-indigo-900 bg-slate-50 dark:bg-slate-800/90 font-mono text-sm sm:text-base font-bold text-slate-900 dark:text-white focus:border-indigo-500 outline-none transition">
+                            </div>
+                            <button onclick="evaluateFormula(true)" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-2 transition shrink-0 no-print">
+                                <i data-lucide="check-square" class="w-4 h-4"></i>
+                                Tekshirish
                             </button>
-                            <button id="tab-binary-btn" onclick="switchTruthTab('binary')" class="px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
-                                Ikki o'rinli matritsa: B(x, y)
-                            </button>
                         </div>
-                    </div>
 
-                    <!-- Unary Truth Domains View -->
-                    <div id="view-unary" class="space-y-4">
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            <!-- I_P -->
-                            <div class="p-3.5 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/60">
-                                <div class="text-xs font-semibold text-indigo-800 dark:text-indigo-300 mb-1">
-                                    P(x) ning to'g'rilik sohasi (I<sub>P</sub>):
+                        <!-- Tezkor formulalar -->
+                        <div class="flex flex-wrap items-center gap-1.5 text-[11px] no-print">
+                            <span class="text-slate-400">Shablonlar:</span>
+                            <button onclick="setFormula('∀x (P(x) → Q(x))')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-mono">∀x (P(x) → Q(x))</button>
+                            <button onclick="setFormula('∃!x (P(x) ∧ Q(x))')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-mono">∃!x (P(x) ∧ Q(x))</button>
+                            <button onclick="setFormula('∀x ∃!y B(x, y)')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-mono">∀x ∃!y B(x, y)</button>
+                            <button onclick="setFormula('∃x ∀y R(x, y)')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-mono">∃x ∀y R(x, y)</button>
+                        </div>
+
+                        <!-- NATIJA KARTASI -->
+                        <div id="result-card" class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-3.5 transition-all">
+                            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-3">
+                                <div>
+                                    <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mantiqiy baholash xulosasi:</span>
+                                    <div id="evaluated-formula-display" class="font-mono text-base font-bold text-slate-900 dark:text-white mt-0.5">∀x ∃!y B(x, y)</div>
                                 </div>
-                                <div id="truth-set-p" class="font-mono text-sm font-bold text-slate-900 dark:text-white break-words">
-                                    I_P = { 2, 4, 6 }
-                                </div>
-                            </div>
-                            <!-- I_Q -->
-                            <div class="p-3.5 rounded-xl bg-violet-50/70 dark:bg-violet-950/30 border border-violet-200/70 dark:border-violet-900/60">
-                                <div class="text-xs font-semibold text-violet-800 dark:text-violet-300 mb-1">
-                                    Q(x) ning to'g'rilik sohasi (I<sub>Q</sub>):
-                                </div>
-                                <div id="truth-set-q" class="font-mono text-sm font-bold text-slate-900 dark:text-white break-words">
-                                    I_Q = { 3, 4, 5, 6 }
+                                <div id="verdict-badge" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-mono text-sm font-extrabold shadow-md flex items-center gap-2">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4"></i> ROST (1)
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Rostlik jadvali (Unary Truth Table) -->
-                        <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-                            <table class="w-full text-left border-collapse text-sm">
-                                <thead>
-                                    <tr class="bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 font-mono text-xs">
-                                        <th class="py-2.5 px-3 border-b border-slate-200 dark:border-slate-700">x ∈ M</th>
-                                        <th class="py-2.5 px-3 border-b border-slate-200 dark:border-slate-700">P(x)</th>
-                                        <th class="py-2.5 px-3 border-b border-slate-200 dark:border-slate-700">Q(x)</th>
-                                        <th class="py-2.5 px-3 border-b border-slate-200 dark:border-slate-700">P(x) ∧ Q(x)</th>
-                                        <th class="py-2.5 px-3 border-b border-slate-200 dark:border-slate-700">P(x) → Q(x)</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="unary-table-body" class="divide-y divide-slate-200 dark:divide-slate-800 font-mono text-xs">
-                                    <!-- JS orqali to'ldiriladi -->
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
+                            <!-- Guvoh / Qarshi misol -->
+                            <div id="witness-box" class="p-3 rounded-xl bg-white/95 dark:bg-slate-900/95 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm leading-relaxed"></div>
 
-                    <!-- Binary Truth Matrix View -->
-                    <div id="view-binary" class="hidden space-y-4">
-                        <div class="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60">
-                            <div class="flex items-center justify-between mb-1">
-                                <span class="text-xs font-semibold text-emerald-800 dark:text-emerald-300">
-                                    B(x, y) ning to'g'rilik sohasi I<sub>B</sub> ⊆ M × M:
-                                </span>
-                                <span id="binary-count-badge" class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-300">
-                                    |I_B| = 6
-                                </span>
-                            </div>
-                            <div id="truth-set-b" class="font-mono text-xs sm:text-sm font-bold text-slate-900 dark:text-white max-h-24 overflow-y-auto">
-                                I_B = { (1, 6), (2, 5), ... }
-                            </div>
-                        </div>
-
-                        <div>
-                            <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 mb-2">
-                                <span>2D Rostlik Matritsasi (Qator: <strong>x</strong>, Ustun: <strong>y</strong>)</span>
-                                <div class="flex items-center gap-3">
-                                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span> 1 (Rost)</span>
-                                    <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500/80"></span> 0 (Yolg'on)</span>
-                                </div>
-                            </div>
-                            <div id="binary-matrix-container" class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
-                                <!-- 2D matritsa jadvali -->
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- 3-QADAM: Kvantorli Ifodalar Tahlilatori (∀ va ∃) -->
-                <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <h2 class="text-base font-bold flex items-center gap-2 text-slate-900 dark:text-white">
-                            <span class="w-6 h-6 rounded-lg bg-violet-600 text-white text-xs flex items-center justify-center font-bold">4</span>
-                            Kvantorli mantiqiy ifodani tekshirish (∀, ∃)
-                        </h2>
-                        <span class="text-xs font-medium text-slate-500 dark:text-slate-400">
-                            Mantiqiy bog'lovchilar: ¬, ∧, ∨, →, ↔
-                        </span>
-                    </div>
-
-                    <!-- Mantiqiy belgilar klaviaturasi -->
-                    <div class="flex flex-wrap gap-1.5 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 no-print">
-                        <button onclick="insertSymbol('∀x ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200 dark:border-slate-700 transition" title="Ixtiyoriylik kvantori x">∀x</button>
-                        <button onclick="insertSymbol('∃x ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-indigo-50 dark:hover:bg-indigo-950 font-mono text-sm font-bold text-indigo-600 dark:text-indigo-400 shadow-sm border border-slate-200 dark:border-slate-700 transition" title="Mavjudlik kvantori x">∃x</button>
-                        <button onclick="insertSymbol('∀y ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-violet-50 dark:hover:bg-violet-950 font-mono text-sm font-bold text-violet-600 dark:text-violet-400 shadow-sm border border-slate-200 dark:border-slate-700 transition" title="Ixtiyoriylik kvantori y">∀y</button>
-                        <button onclick="insertSymbol('∃y ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-violet-50 dark:hover:bg-violet-950 font-mono text-sm font-bold text-violet-600 dark:text-violet-400 shadow-sm border border-slate-200 dark:border-slate-700 transition" title="Mavjudlik kvantori y">∃y</button>
-                        <div class="w-px h-7 bg-slate-300 dark:bg-slate-700 mx-0.5 self-center"></div>
-                        <button onclick="insertSymbol('P(x)')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-xs font-semibold shadow-sm border border-slate-200 dark:border-slate-700">P(x)</button>
-                        <button onclick="insertSymbol('Q(x)')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-xs font-semibold shadow-sm border border-slate-200 dark:border-slate-700">Q(x)</button>
-                        <button onclick="insertSymbol('P(y)')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-xs font-semibold shadow-sm border border-slate-200 dark:border-slate-700">P(y)</button>
-                        <button onclick="insertSymbol('B(x, y)')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-emerald-50 dark:hover:bg-emerald-950 font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400 shadow-sm border border-slate-200 dark:border-slate-700">B(x, y)</button>
-                        <div class="w-px h-7 bg-slate-300 dark:bg-slate-700 mx-0.5 self-center"></div>
-                        <button onclick="insertSymbol('¬')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-rose-50 font-mono text-sm font-bold text-rose-600 dark:text-rose-400 shadow-sm border border-slate-200 dark:border-slate-700" title="Inkor (NOT)">¬</button>
-                        <button onclick="insertSymbol(' ∧ ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-sm font-bold shadow-sm border border-slate-200 dark:border-slate-700" title="Konyunksiya (AND)">∧</button>
-                        <button onclick="insertSymbol(' ∨ ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-sm font-bold shadow-sm border border-slate-200 dark:border-slate-700" title="Dizyunksiya (OR)">∨</button>
-                        <button onclick="insertSymbol(' → ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-sm font-bold shadow-sm border border-slate-200 dark:border-slate-700" title="Implikatsiya (IMPLIES)">→</button>
-                        <button onclick="insertSymbol(' ↔ ')" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-sm font-bold shadow-sm border border-slate-200 dark:border-slate-700" title="Ekvivalentlik (IFF)">↔</button>
-                        <button onclick="insertSymbol('(')" class="px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-sm font-bold shadow-sm border border-slate-200 dark:border-slate-700">(</button>
-                        <button onclick="insertSymbol(')')" class="px-2 py-1.5 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-50 font-mono text-sm font-bold shadow-sm border border-slate-200 dark:border-slate-700">)</button>
-                        <button onclick="clearFormula()" class="ml-auto px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/50 text-rose-600 dark:text-rose-400 text-xs font-semibold transition">Tozalash</button>
-                    </div>
-
-                    <!-- Formula Input -->
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <div class="relative flex-1">
-                            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm font-bold text-violet-600 dark:text-violet-400">F =</span>
-                            <input id="quantifier-formula" type="text" value="∀x ∃y B(x, y)" placeholder="Masalan: ∀x (P(x) → Q(x)) yoki ∀x ∃y B(x, y)"
-                                class="w-full pl-12 pr-4 py-3 rounded-xl border-2 border-indigo-200 dark:border-indigo-900 bg-slate-50 dark:bg-slate-800/90 font-mono text-base font-semibold text-slate-900 dark:text-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 outline-none transition">
-                        </div>
-                        <button onclick="evaluateFormula()" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition shrink-0 no-print">
-                            <i data-lucide="cpu" class="w-4 h-4"></i>
-                            Tekshirish
-                        </button>
-                    </div>
-
-                    <!-- Tezkor formula shablonlari -->
-                    <div class="flex flex-wrap items-center gap-1.5 text-xs no-print">
-                        <span class="text-slate-400 mr-1">Tezkor formulalar:</span>
-                        <button onclick="setFormula('∀x P(x)')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-mono">∀x P(x)</button>
-                        <button onclick="setFormula('∃x P(x)')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-mono">∃x P(x)</button>
-                        <button onclick="setFormula('∀x (P(x) → Q(x))')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-mono">∀x (P(x) → Q(x))</button>
-                        <button onclick="setFormula('∀x ∃y B(x, y)')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-mono">∀x ∃y B(x, y)</button>
-                        <button onclick="setFormula('∃x ∀y B(x, y)')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-mono">∃x ∀y B(x, y)</button>
-                        <button onclick="setFormula('∀x ∀y (B(x, y) → B(y, x))')" class="px-2 py-1 rounded-md bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 font-mono">Simmetriklik</button>
-                    </div>
-
-                    <!-- NATIJA VA ISBOT KARTASI -->
-                    <div id="result-card" class="rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 sm:p-5 space-y-4 transition-all">
-                        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/80 dark:border-slate-800 pb-3">
+                            <!-- Qadamma-qadam yoyilma -->
                             <div>
-                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Mantiqiy baholash natijasi:</span>
-                                <div id="evaluated-formula-display" class="font-mono text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">
-                                    ∀x ∈ M ∃y ∈ M : B(x, y)
+                                <div class="flex items-center justify-between mb-1.5">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                                        <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                                        Qadamma-qadam mantiqiy yoyilma daraxti:
+                                    </span>
                                 </div>
+                                <div id="proof-steps" class="space-y-1 font-mono text-xs bg-white dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800 max-h-64 overflow-y-auto leading-relaxed"></div>
                             </div>
-                            <div id="verdict-badge" class="px-4 py-2 rounded-xl bg-emerald-600 text-white font-mono text-sm sm:text-base font-extrabold shadow-md flex items-center gap-2">
-                                <i data-lucide="check-circle-2" class="w-5 h-5"></i>
-                                ROST (1)
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- REJIM 2: BINAR MUNOSABATLAR XOSSALARI TAHLILATORI          -->
+                <!-- ========================================================= -->
+                <div id="mode-relations" class="hidden space-y-5">
+                    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900 dark:text-white">Binar munosabatning asosiy xossalari tahlili</h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tanlangan ikki o'rinli predikatning <span class="font-mono">M</span> to'plamdagi algebraik xossalarini avtomatik isbotlaydi</p>
+                            </div>
+                            <select id="relation-target" onchange="analyzeBinaryRelation()" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-xs font-bold outline-none">
+                                <option value="B">Predikat: B(x, y)</option>
+                                <option value="R">Predikat: R(x, y)</option>
+                            </select>
+                        </div>
+
+                        <div id="relation-properties-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            <!-- JS orqali 4 ta xossa kartasi chiziladi -->
+                        </div>
+
+                        <div id="relation-summary-banner" class="p-4 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 text-xs sm:text-sm font-medium text-indigo-950 dark:text-indigo-200">
+                            <!-- Umumiy xulosa (Masalan: Ekvivalentlik munosabati yoki Qisman tartib munosabati) -->
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- REJIM 3: TENG KUCHLILIK & DE MORGAN TRANSFORMATORI        -->
+                <!-- ========================================================= -->
+                <div id="mode-comparator" class="hidden space-y-5">
+                    
+                    <!-- De Morgan va Inkor Quruvchi -->
+                    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                <i data-lucide="refresh-cw" class="w-4 h-4 text-rose-500"></i>
+                                Kvantorli ifodaning inkorini qurish (De Morgan qonunlari)
+                            </h2>
+                            <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-bold">¬F ≡ Preneks shakl</span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">
+                            Asosiy tahlilatordagi <span class="font-mono font-bold">F</span> formulasining mantiqiy inkori (<span class="font-mono">¬F</span>) qoidalar asosida ichkariga kiritiladi va <span class="font-mono">M</span> to'plamda qarama-qarshi qiymat olishi isbotlanadi:
+                        </p>
+                        <div id="demorgan-output" class="space-y-2.5"></div>
+                    </section>
+
+                    <!-- F1 va F2 Teng kuchlilik taqqoslagichi -->
+                    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                        <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <i data-lucide="scale" class="w-4 h-4 text-indigo-600"></i>
+                            Ikki kvantorli formulani taqqoslash (F₁ va F₂)
+                        </h2>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div>
+                                <label class="text-xs font-bold text-indigo-600 dark:text-indigo-400 font-mono">1-formula (F₁):</label>
+                                <input id="comp-f1" type="text" value="∀x ∃y B(x, y)" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-sm font-semibold">
+                            </div>
+                            <div>
+                                <label class="text-xs font-bold text-violet-600 dark:text-violet-400 font-mono">2-formula (F₂):</label>
+                                <input id="comp-f2" type="text" value="∃y ∀x B(x, y)" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono text-sm font-semibold">
                             </div>
                         </div>
 
-                        <!-- Guvoh yoki Qarshi misol -->
-                        <div id="witness-box" class="p-3 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-sm">
-                            <!-- JS orqali to'ldiriladi -->
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-1.5 text-[11px]">
+                                <button onclick="setComparison('∀x ∃y B(x, y)', '∃y ∀x B(x, y)')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-mono">Kvantorlar o'rni almashishi</button>
+                                <button onclick="setComparison('¬∀x P(x)', '∃x ¬P(x)')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-mono">1-De Morgan</button>
+                                <button onclick="setComparison('∀x (P(x) → Q(x))', '∀x (¬Q(x) → ¬P(x))')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-mono">Kontrapozitsiya</button>
+                            </div>
+                            <button onclick="compareFormulas(true)" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition">
+                                Taqqoslash
+                            </button>
                         </div>
 
-                        <!-- Qadamma-qadam yoyilma va tahlil -->
-                        <div>
-                            <div class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-1.5">
-                                <i data-lucide="list-tree" class="w-4 h-4"></i>
-                                Qadamma-qadam mantiqiy tahlil va yoyilma:
+                        <div id="comparison-result" class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3"></div>
+                    </section>
+                </div>
+
+                <!-- ========================================================= -->
+                <!-- REJIM 4: INTERAKTIV BILIM SINOVI (QUIZ GENERATOR)         -->
+                <!-- ========================================================= -->
+                <div id="mode-quiz" class="hidden space-y-5">
+                    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div>
+                                <h2 class="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                                    <i data-lucide="brain-circuit" class="w-5 h-5 text-indigo-600"></i>
+                                    Interaktiv Bilim Sinovi (Avtomatik Masala Generator)
+                                </h2>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Berilgan muhokama sohasi va predikatlar asosida kvantorli ifoda rost yoki yolg'onligini toping!</p>
                             </div>
-                            <div id="proof-steps" class="space-y-1.5 font-mono text-xs bg-white dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 max-h-64 overflow-y-auto leading-relaxed">
-                                <!-- JS orqali to'ldiriladi -->
+                            <div class="flex items-center gap-2">
+                                <span id="quiz-score" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold">
+                                    Ball: 0 / 0
+                                </span>
+                                <button onclick="generateQuizQuestion()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 dark:bg-indigo-600 text-white text-xs font-semibold hover:opacity-90 transition">
+                                    Yangi savol ↻
+                                </button>
                             </div>
                         </div>
-                    </div>
-                </section>
+
+                        <div id="quiz-card" class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-4">
+                            <!-- JS orqali savol yuklanadi -->
+                        </div>
+                    </section>
+                </div>
+
             </div>
         </div>
-
-        <!-- Nazariy ma'lumotnoma (Qisqacha eslatma) -->
-        <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
-            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
-                <i data-lucide="book-open" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-                Predikatlar algebrasi va kvantorlar nazariyasidan qisqacha ma'lumotnoma
-            </h3>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
-                    <div class="font-bold text-slate-900 dark:text-white mb-1 font-mono">1. To'g'rilik sohasi (I<sub>P</sub>)</div>
-                    <p>Chekli <span class="font-mono">M</span> to'plamda aniqlangan <span class="font-mono">P(x)</span> predikatni rost mulohazaga aylantiruvchi barcha elementlar to'plamiga predikatning to'g'rilik sohasi deyiladi: <span class="font-mono text-indigo-600 dark:text-indigo-400">I_P = {x ∈ M | P(x) = 1}</span>.</p>
-                </div>
-                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
-                    <div class="font-bold text-slate-900 dark:text-white mb-1 font-mono">2. Ixtiyoriylik kvantori (∀x P(x))</div>
-                    <p>Chekli <span class="font-mono">M = {a₁, a₂, ..., aₙ}</span> to'plamda ixtiyoriylik kvantori konyunksiyaga ekvivalent: <span class="font-mono text-indigo-600 dark:text-indigo-400">∀x P(x) ≡ P(a₁) ∧ P(a₂) ∧ ... ∧ P(aₙ)</span>. Kamida bitta element uchun yolg'on bo'lsa, ifoda <strong>Yolg'on (0)</strong> bo'ladi.</p>
-                </div>
-                <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60">
-                    <div class="font-bold text-slate-900 dark:text-white mb-1 font-mono">3. Mavjudlik kvantori (∃x P(x))</div>
-                    <p>Chekli <span class="font-mono">M = {a₁, a₂, ..., aₙ}</span> to'plamda mavjudlik kvantori dizyunksiyaga ekvivalent: <span class="font-mono text-indigo-600 dark:text-indigo-400">∃x P(x) ≡ P(a₁) ∨ P(a₂) ∨ ... ∨ P(aₙ)</span>. Kamida bitta "guvoh" element uchun rost bo'lsa, ifoda <strong>Rost (1)</strong> bo'ladi.</p>
-                </div>
-            </div>
-        </section>
-
     </main>
 
     <!-- Footer -->
     <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-500 dark:text-slate-400">
-        Diskret tuzilmalar va matematik mantiq • Predikatlar algebrasi va kvantorli ifodalar tahlilatori
+        Predikatlar Algebrasi va Kvantorli Ifodalar Tahlilatori PRO • Diskret Matematika va Mantiqiy Tahlil Tizimi
     </footer>
 
     <!-- Application Logic -->
     <script>
-        // ==========================================
-        // 1. TAYYOR AKADEMIK MISOLLAR BAZASI
-        // ==========================================
+        // =========================================================================
+        // 1. WEB AUDIO API (YENGIL INTERAKTIV TOVUSH EFFEKTLARI)
+        // =========================================================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function playTone(type = 'click') {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+                if (type === 'true') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.07); // E5
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                } else if (type === 'false') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(329.63, now); // E4
+                    osc.frequency.setValueAtTime(261.63, now + 0.08); // C4
+                    gain.gain.setValueAtTime(0.05, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+                    osc.start(now);
+                    osc.stop(now + 0.24);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    gain.gain.setValueAtTime(0.025, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('sound-icon-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('sound-icon-off').classList.toggle('hidden', soundEnabled);
+            showToast(soundEnabled ? "Tovushli effektlar yoqildi" : "Tovushli effektlar o'chirildi");
+        }
+
+        // =========================================================================
+        // 2. AKADEMIK MISOLLAR (PRESETS)
+        // =========================================================================
         const PRESETS = [
             {
-                title: "Additiv teskari element",
-                desc: "∀x ∃y (x + y = 7) to'plamda",
+                title: "Yagona additiv juftlik",
+                desc: "∀x ∃!y (x + y = 7)",
                 domain: "1, 2, 3, 4, 5, 6",
-                p: "x % 2 === 0",
-                q: "x > 3",
-                b: "x + y === 7",
-                formula: "∀x ∃y B(x, y)"
+                p: "x % 2 = 0",
+                q: "x > 2",
+                b: "x + y = 7",
+                r: "x <= y",
+                formula: "∀x ∃!y B(x, y)"
             },
             {
-                title: "Tub sonlar va toqlik",
-                desc: "Har bir tub son toqmi? (Qarshi misol: 2)",
+                title: "Tub sonlar tuzog'i",
+                desc: "Har bir tub son toqmi? (x=2)",
                 domain: "2, 3, 5, 7, 11",
                 p: "isPrime(x)",
                 q: "isOdd(x)",
                 b: "x < y",
+                r: "divides(x, y)",
                 formula: "∀x (P(x) → Q(x))"
             },
             {
-                title: "Eng kichik element mavjudligi",
-                desc: "∃x ∀y (x ≤ y) natural sonlarda",
-                domain: "1, 2, 3, 4, 5",
-                p: "x === 1",
-                q: "x > 0",
-                b: "x <= y",
+                title: "Qisman tartib (Bo'linish)",
+                desc: "x | y munosabati {1,2,3,4,6,12}",
+                domain: "1, 2, 3, 4, 6, 12",
+                p: "divides(x, 12)",
+                q: "x >= 2",
+                b: "divides(x, y)",
+                r: "x <= y",
                 formula: "∃x ∀y B(x, y)"
             },
             {
-                title: "Bo'linuvchanlik (Qisman tartib)",
-                desc: "∀x ∀y ((x|y ∧ y|x) → x = y)",
-                domain: "1, 2, 3, 4, 6",
-                p: "divides(2, x)",
-                q: "divides(3, x)",
-                b: "divides(x, y)",
-                formula: "∀x ∀y ((B(x, y) ∧ B(y, x)) → x = y)"
+                title: "Ekvivalentlik (Mod 3)",
+                desc: "x ≡ y (mod 3) qoldiqlar sinfi",
+                domain: "1, 2, 3, 4, 5, 6",
+                p: "x mod 3 = 0",
+                q: "x > 3",
+                b: "(x - y) mod 3 = 0",
+                r: "gcd(x, y) = 1",
+                formula: "∀x ∀y (B(x, y) ↔ B(y, x))"
+            },
+            {
+                title: "Kvantorlar o'rni farqi",
+                desc: "∀x ∃y (x < y) — max yo'qmi?",
+                domain: "1, 2, 3, 4, 5",
+                p: "x < 5",
+                q: "x > 1",
+                b: "x < y",
+                r: "x <= y",
+                formula: "∀x ∃y B(x, y)"
             }
         ];
 
-        // ==========================================
-        // 2. YORDAMCHI MATEMATIK FUNKSIYALAR
-        // ==========================================
+        // =========================================================================
+        // 3. MATEMATIK VA PARSING YORDAMCHI FUNKSIYALAR
+        // =========================================================================
         function isPrime(n) {
             if (typeof n !== 'number' || !Number.isInteger(n) || n < 2) return false;
             if (n === 2) return true;
@@ -511,176 +671,133 @@
             }
             return true;
         }
-
-        function isEven(n) {
-            return typeof n === 'number' && Number.isInteger(n) && n % 2 === 0;
+        function isEven(n) { return typeof n === 'number' && Number.isInteger(n) && n % 2 === 0; }
+        function isOdd(n) { return typeof n === 'number' && Number.isInteger(n) && Math.abs(n % 2) === 1; }
+        function divides(a, b) { return typeof a === 'number' && typeof b === 'number' && a !== 0 && (b % a === 0); }
+        function gcd(a, b) {
+            a = Math.abs(Math.round(a)); b = Math.abs(Math.round(b));
+            while (b !== 0) { const t = b; b = a % b; a = t; }
+            return a;
         }
 
-        function isOdd(n) {
-            return typeof n === 'number' && Number.isInteger(n) && Math.abs(n % 2) === 1;
-        }
-
-        function divides(a, b) {
-            if (typeof a !== 'number' || typeof b !== 'number' || a === 0) return false;
-            return b % a === 0;
-        }
-
-        // Toast xabarnoma ko'rsatish (alert() o'rniga)
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const colors = type === 'error'
-                ? 'bg-rose-600 text-white'
-                : 'bg-slate-900 dark:bg-indigo-600 text-white';
+            const colors = type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 dark:bg-indigo-600 text-white';
             toast.className = `${colors} px-4 py-2.5 rounded-xl shadow-lg text-xs font-medium flex items-center gap-2 transition-all duration-300 transform translate-y-2 opacity-0`;
             toast.innerHTML = `<span>${message}</span>`;
             container.appendChild(toast);
-
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
-
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
             setTimeout(() => {
                 toast.classList.add('translate-y-2', 'opacity-0');
                 setTimeout(() => toast.remove(), 300);
-            }, 3000);
+            }, 2800);
         }
 
-        // ==========================================
-        // 3. M TO'PLAM VA PREDIKATLARNI PARSING QILISH
-        // ==========================================
         function parseDomain() {
             const raw = document.getElementById('domain-input').value.trim();
             if (!raw) return [];
             const items = raw.split(',').map(s => s.trim()).filter(s => s !== '');
             const unique = [];
             const seen = new Set();
-
             for (const item of items) {
                 const num = Number(item);
                 const val = !isNaN(num) && item !== '' ? num : item;
-                if (!seen.has(val)) {
-                    seen.add(val);
-                    unique.push(val);
-                }
+                if (!seen.has(val)) { seen.add(val); unique.push(val); }
             }
             return unique;
         }
 
-        // Matematik tenglikni (=) JS tengligiga (===) xavfsiz o'girish
-        function normalizeExpression(expr) {
+        function normalizeMathToJS(expr) {
             if (!expr || !expr.trim()) return 'false';
-            // <=, >=, !=, ===, == larni saqlagan holda yakka '=' ni '===' ga almashtirish
-            return expr.replace(/([^<>!=])=([^=])/g, '$1===$2');
+            let s = expr;
+            s = s.replace(/\^/g, '**');
+            s = s.replace(/\bmod\b/gi, '%');
+            s = s.replace(/\band\b/gi, '&&');
+            s = s.replace(/\bor\b/gi, '||');
+            s = s.replace(/\bnot\b/gi, '!');
+            s = s.replace(/≠/g, '!==').replace(/≤/g, '<=').replace(/≥/g, '>=');
+            s = s.replace(/([^<>!=])=([^=])/g, '$1===$2');
+            return s;
         }
 
-        function compileUnaryPredicate(exprStr) {
-            const normalized = normalizeExpression(exprStr);
+        function compilePredicate(exprStr, arity = 1) {
+            const normalized = normalizeMathToJS(exprStr);
+            const args = arity === 1 ? ['x'] : ['x', 'y'];
             try {
-                const fn = new Function('x', 'isPrime', 'isEven', 'isOdd', 'divides', `
-                    try {
-                        return Boolean(${normalized});
-                    } catch (e) {
-                        return false;
-                    }
+                const fn = new Function(...args, 'isPrime', 'isEven', 'isOdd', 'divides', 'gcd', `
+                    try { return Boolean(${normalized}); } catch (e) { return false; }
                 `);
-                return (x) => fn(x, isPrime, isEven, isOdd, divides);
+                return arity === 1
+                    ? (x) => fn(x, isPrime, isEven, isOdd, divides, gcd)
+                    : (x, y) => fn(x, y, isPrime, isEven, isOdd, divides, gcd);
             } catch (err) {
-                throw new Error(`Predikat sintaksisida xatolik: "${exprStr}"`);
+                throw new Error(`Predikat sintaksisida xato: "${exprStr}"`);
             }
         }
 
-        function compileBinaryPredicate(exprStr) {
-            const normalized = normalizeExpression(exprStr);
-            try {
-                const fn = new Function('x', 'y', 'isPrime', 'isEven', 'isOdd', 'divides', `
-                    try {
-                        return Boolean(${normalized});
-                    } catch (e) {
-                        return false;
-                    }
-                `);
-                return (x, y) => fn(x, y, isPrime, isEven, isOdd, divides);
-            } catch (err) {
-                throw new Error(`Ikki o'rinli predikat sintaksisida xatolik: "${exprStr}"`);
-            }
-        }
-
-        // ==========================================
-        // 4. REKURSIV KVANTOR VA MANTIQIY IFODA PARSERI
-        // ==========================================
-        // Qo'llab-quvvatlanadigan sintaksis:
-        // ∀x, ∃x, ∀y, ∃y, forall x, exists x, ¬, ~, !, ∧, &, &&, ∨, |, ||, →, ->, =>, ↔, <->, <=>
-        // P(x), P(y), Q(x), Q(y), B(x, y), B(y, x) va bevosita arifmetik taqqoslashlar (x = y)
-        function parseAndEvaluateQuantifiedFormula(formulaStr, domain, P, Q, B) {
+        // =========================================================================
+        // 4. REKURSIV KVANTOR VA MANTIQIY FORMULA PARSERI (∀, ∃, ∃!)
+        // =========================================================================
+        function parseAndEvaluateFormula(formulaStr, domain, preds) {
             let expr = formulaStr.trim();
-            if (!expr) throw new Error("Kvantorli formula bo'sh bo'lishi mumkin emas.");
+            if (!expr) throw new Error("Formula bo'sh bo'lishi mumkin emas.");
 
-            // Kirish qismidagi ortiqcha ':' yoki '.' belgilarini tozalash (masalan: ∀x : P(x))
-            // Rekursiv tahlil funksiyasi:
             function evalNode(subExpr, env) {
                 subExpr = subExpr.trim();
-
-                // Tashqi qavslarni olib tashlash, agar ular butun ifodani o'rab turgan bo'lsa
                 while (isWrappedInParens(subExpr)) {
                     subExpr = subExpr.slice(1, -1).trim();
                 }
 
-                // 1. Kvantorlarni tekshirish: ∀x ..., ∃x ..., ∀y ..., ∃y ...
-                const quantMatch = subExpr.match(/^(∀|∃|forall\s+|exists\s+)\s*([a-zA-Z])\s*(?:∈\s*M\s*)?[:.,]?\s*(.+)$/i);
+                // Kvantorlar: ∀x, ∃!x, ∃x
+                const quantMatch = subExpr.match(/^(∀|∃!|∃|forall\s+|exists!\s+|exists\s+)\s*([a-zA-Z])\s*(?:∈\s*M\s*)?[:.,]?\s*(.+)$/i);
                 if (quantMatch) {
                     const qRaw = quantMatch[1].trim().toLowerCase();
-                    const isUniversal = (qRaw === '∀' || qRaw === 'forall');
                     const varName = quantMatch[2];
                     const body = quantMatch[3];
-
                     const childrenTraces = [];
 
-                    if (isUniversal) {
-                        // ∀var body
+                    if (qRaw === '∀' || qRaw === 'forall') {
                         let counterExample = null;
                         for (const val of domain) {
-                            const nextEnv = { ...env, [varName]: val };
-                            const res = evalNode(body, nextEnv);
+                            const res = evalNode(body, { ...env, [varName]: val });
                             childrenTraces.push({ val, value: res.value, trace: res });
                             if (!res.value && counterExample === null) {
                                 counterExample = { varName, val, subTrace: res };
                             }
                         }
-                        const finalVal = counterExample === null;
+                        return { type: '∀', varName, body, value: counterExample === null, counterExample, children: childrenTraces };
+                    } else if (qRaw === '∃!' || qRaw === 'exists!') {
+                        // Yagona mavjudlik kvantori: aniq 1 ta element uchun rost bo'lishi shart
+                        const witnesses = [];
+                        for (const val of domain) {
+                            const res = evalNode(body, { ...env, [varName]: val });
+                            childrenTraces.push({ val, value: res.value, trace: res });
+                            if (res.value) witnesses.push({ varName, val, subTrace: res });
+                        }
                         return {
-                            type: '∀',
+                            type: '∃!',
                             varName,
                             body,
-                            value: finalVal,
-                            counterExample,
+                            value: witnesses.length === 1,
+                            witnesses,
                             children: childrenTraces
                         };
                     } else {
-                        // ∃var body
+                        // Oddiy mavjudlik kvantori ∃
                         let witness = null;
                         for (const val of domain) {
-                            const nextEnv = { ...env, [varName]: val };
-                            const res = evalNode(body, nextEnv);
+                            const res = evalNode(body, { ...env, [varName]: val });
                             childrenTraces.push({ val, value: res.value, trace: res });
                             if (res.value && witness === null) {
                                 witness = { varName, val, subTrace: res };
                             }
                         }
-                        const finalVal = witness !== null;
-                        return {
-                            type: '∃',
-                            varName,
-                            body,
-                            value: finalVal,
-                            witness,
-                            children: childrenTraces
-                        };
+                        return { type: '∃', varName, body, value: witness !== null, witness, children: childrenTraces };
                     }
                 }
 
-                // 2. Eng past ustuvorlikdagi mantiqiy operatorlar bo'yicha ajratish (qavslardan tashqarida):
-                // Ustuvorlik (pastdan yuqoriga): ↔ (ekvivalentlik) -> → (implikatsiya) -> ∨ (dizyunksiya) -> ∧ (konyunksiya) -> ¬ (inkor)
+                // Mantiqiy operatorlar ustuvorligi: ↔ -> → -> ∨ -> ∧ -> ¬
                 const bicondIdx = findTopLevelOperator(subExpr, ['↔', '<->', '<=>']);
                 if (bicondIdx) {
                     const left = evalNode(subExpr.slice(0, bicondIdx.index), env);
@@ -709,51 +826,43 @@
                     return { type: '∧', value: left.value && right.value, left, right };
                 }
 
-                // 3. Inkor operatori: ¬, ~, !
                 if (subExpr.startsWith('¬') || subExpr.startsWith('~') || (subExpr.startsWith('!') && !subExpr.startsWith('!='))) {
                     const inner = evalNode(subExpr.slice(1), env);
                     return { type: '¬', value: !inner.value, inner };
                 }
 
-                // 4. Atomar predikat chaqiruvlari: P(x), Q(x), B(x, y) va h.k.
-                const predCallMatch = subExpr.match(/^([PQB])\s*\(\s*([^,()]+)(?:\s*,\s*([^,()]+))?\s*\)$/);
+                // Atomar predikat chaqiruvlari: P(x), Q(x), B(x, y), R(x, y)
+                const predCallMatch = subExpr.match(/^([PQBR])\s*\(\s*([^,()]+)(?:\s*,\s*([^,()]+))?\s*\)$/);
                 if (predCallMatch) {
-                    const predName = predCallMatch[1];
-                    const arg1Name = predCallMatch[2].trim();
-                    const arg2Name = predCallMatch[3] ? predCallMatch[3].trim() : null;
+                    const name = predCallMatch[1];
+                    const a1 = resolveValue(predCallMatch[2].trim(), env);
+                    const a2Raw = predCallMatch[3] ? predCallMatch[3].trim() : null;
 
-                    const val1 = resolveValue(arg1Name, env);
-                    if (predName === 'P') {
-                        if (arg2Name !== null) throw new Error("P predikati bir o'rinli: P(x)");
-                        return { type: 'ATOM', label: `P(${val1})`, value: P(val1) };
+                    if (name === 'P' || name === 'Q') {
+                        if (a2Raw !== null) throw new Error(`${name} bir o'rinli predikat.`);
+                        return { type: 'ATOM', label: `${name}(${a1})`, value: preds[name](a1) };
                     }
-                    if (predName === 'Q') {
-                        if (arg2Name !== null) throw new Error("Q predikati bir o'rinli: Q(x)");
-                        return { type: 'ATOM', label: `Q(${val1})`, value: Q(val1) };
-                    }
-                    if (predName === 'B') {
-                        if (arg2Name === null) throw new Error("B predikati ikki o'rinli: B(x, y)");
-                        const val2 = resolveValue(arg2Name, env);
-                        return { type: 'ATOM', label: `B(${val1}, ${val2})`, value: B(val1, val2) };
+                    if (name === 'B' || name === 'R') {
+                        if (a2Raw === null) throw new Error(`${name} ikki o'rinli predikat: ${name}(x, y)`);
+                        const a2 = resolveValue(a2Raw, env);
+                        return { type: 'ATOM', label: `${name}(${a1}, ${a2})`, value: preds[name](a1, a2) };
                     }
                 }
 
-                // 5. To'g'ridan-to'g'ri matematik ifoda (masalan: x = y, x + y === 7)
-                const normalizedAtom = normalizeExpression(subExpr);
+                // To'g'ridan-to'g'ri arifmetik taqqoslash (masalan: x = y)
+                const normalizedAtom = normalizeMathToJS(subExpr);
                 const keys = Object.keys(env);
                 const vals = Object.values(env);
                 try {
-                    const fn = new Function(...keys, 'isPrime', 'isEven', 'isOdd', 'divides', `
-                        return Boolean(${normalizedAtom});
-                    `);
-                    const resVal = fn(...vals, isPrime, isEven, isOdd, divides);
+                    const fn = new Function(...keys, 'isPrime', 'isEven', 'isOdd', 'divides', 'gcd', `return Boolean(${normalizedAtom});`);
+                    const resVal = fn(...vals, isPrime, isEven, isOdd, divides, gcd);
                     let displayLabel = subExpr;
                     for (const [k, v] of Object.entries(env)) {
                         displayLabel = displayLabel.replace(new RegExp(`\\b${k}\\b`, 'g'), v);
                     }
                     return { type: 'ATOM', label: displayLabel, value: resVal };
                 } catch (e) {
-                    throw new Error(`Tushunarsiz mantiqiy qism: "${subExpr}"`);
+                    throw new Error(`Tushunarsiz ifoda qismi: "${subExpr}"`);
                 }
             }
 
@@ -761,12 +870,10 @@
         }
 
         function resolveValue(token, env) {
-            if (Object.prototype.hasOwnProperty.call(env, token)) {
-                return env[token];
-            }
+            if (Object.prototype.hasOwnProperty.call(env, token)) return env[token];
             const num = Number(token);
             if (!isNaN(num)) return num;
-            throw new Error(`Bog'lanmagan (erkin) o'zgaruvchi aniqlandi: "${token}". Avval ∀${token} yoki ∃${token} kvantorini yozing.`);
+            throw new Error(`Erkin (bog'lanmagan) o'zgaruvchi: "${token}". Oldin ∀${token} yoki ∃${token} yozing.`);
         }
 
         function isWrappedInParens(str) {
@@ -782,38 +889,604 @@
 
         function findTopLevelOperator(str, ops) {
             let depth = 0;
-            // Chapdan o'ngga yoki o'ngdan chapga (implikatsiya uchun o'ng assotsiativlik, qolganlari uchun chap)
             for (let i = 0; i < str.length; i++) {
                 if (str[i] === '(') depth++;
                 else if (str[i] === ')') depth--;
                 else if (depth === 0) {
                     for (const op of ops) {
-                        if (str.startsWith(op, i)) {
-                            // Agar operator '>' yoki '<' bilan adashmasligi kerak bo'lsa
-                            return { index: i, length: op.length, op };
-                        }
+                        if (str.startsWith(op, i)) return { index: i, length: op.length, op };
                     }
                 }
             }
             return null;
         }
 
-        // ==========================================
-        // 5. INTERFEYS VA VIZUALIZATSIYA FUNKSIYALARI
-        // ==========================================
+        // =========================================================================
+        // 5. DE MORGAN QONUNLARI VA INKOR TRANSFORMATORI
+        // =========================================================================
+        function negateFormulaSymbolic(formulaStr) {
+            let s = formulaStr.trim();
+            while (isWrappedInParens(s)) s = s.slice(1, -1).trim();
+
+            // Kvantor inkori: ¬(∀x Φ) ≡ ∃x ¬Φ  va  ¬(∃x Φ) ≡ ∀x ¬Φ
+            const qMatch = s.match(/^(∀|∃)\s*([a-zA-Z])\s*(.+)$/);
+            if (qMatch) {
+                const flippedQ = qMatch[1] === '∀' ? '∃' : '∀';
+                const varName = qMatch[2];
+                const negatedBody = negateFormulaSymbolic(qMatch[3]);
+                return `${flippedQ}${varName} ${negatedBody}`;
+            }
+
+            // Implikatsiya inkori: ¬(A → B) ≡ (A ∧ ¬B)
+            const imp = findTopLevelOperator(s, ['→', '->']);
+            if (imp) {
+                const left = s.slice(0, imp.index).trim();
+                const right = s.slice(imp.index + imp.length).trim();
+                return `(${left} ∧ ${negateFormulaSymbolic(right)})`;
+            }
+
+            // Konyunksiya inkori: ¬(A ∧ B) ≡ (¬A ∨ ¬B)
+            const andOp = findTopLevelOperator(s, ['∧', '&&']);
+            if (andOp) {
+                const left = s.slice(0, andOp.index).trim();
+                const right = s.slice(andOp.index + andOp.length).trim();
+                return `(${negateFormulaSymbolic(left)} ∨ ${negateFormulaSymbolic(right)})`;
+            }
+
+            // Dizyunksiya inkori: ¬(A ∨ B) ≡ (¬A ∧ ¬B)
+            const orOp = findTopLevelOperator(s, ['∨', '||']);
+            if (orOp) {
+                const left = s.slice(0, orOp.index).trim();
+                const right = s.slice(orOp.index + orOp.length).trim();
+                return `(${negateFormulaSymbolic(left)} ∧ ${negateFormulaSymbolic(right)})`;
+            }
+
+            // Ikki karra inkor: ¬(¬A) ≡ A
+            if (s.startsWith('¬')) {
+                return s.slice(1).trim();
+            }
+
+            return `¬${s}`;
+        }
+
+        // =========================================================================
+        // 6. BINAR MUNOSABATLAR XOSSALARI TAHLILATORI
+        // =========================================================================
+        function analyzeBinaryRelation() {
+            const domain = parseDomain();
+            if (domain.length === 0) return;
+            const target = document.getElementById('relation-target').value;
+            const predExpr = document.getElementById(target === 'B' ? 'pred-b' : 'pred-r').value;
+            const Rel = compilePredicate(predExpr, 2);
+
+            // 1. Refleksivlik: ∀x ∈ M : R(x, x)
+            let refCE = null;
+            for (const x of domain) {
+                if (!Rel(x, x)) { refCE = x; break; }
+            }
+
+            // 2. Simmetriklik: ∀x ∀y (R(x, y) → R(y, x))
+            let symCE = null;
+            for (const x of domain) {
+                for (const y of domain) {
+                    if (Rel(x, y) && !Rel(y, x)) { symCE = [x, y]; break; }
+                }
+                if (symCE) break;
+            }
+
+            // 3. Antisimmetriklik: ∀x ∀y ((R(x, y) ∧ R(y, x)) → x = y)
+            let antiSymCE = null;
+            for (const x of domain) {
+                for (const y of domain) {
+                    if (x !== y && Rel(x, y) && Rel(y, x)) { antiSymCE = [x, y]; break; }
+                }
+                if (antiSymCE) break;
+            }
+
+            // 4. Tranzitivlik: ∀x ∀y ∀z ((R(x, y) ∧ R(y, z)) → R(x, z))
+            let transCE = null;
+            for (const x of domain) {
+                for (const y of domain) {
+                    if (!Rel(x, y)) continue;
+                    for (const z of domain) {
+                        if (Rel(y, z) && !Rel(x, z)) { transCE = [x, y, z]; break; }
+                    }
+                    if (transCE) break;
+                }
+                if (transCE) break;
+            }
+
+            const props = [
+                {
+                    name: "1. Refleksivlik",
+                    formula: `∀x ${target}(x, x)`,
+                    ok: refCE === null,
+                    reason: refCE === null
+                        ? `Barcha x ∈ M uchun ${target}(x, x) = 1 (asosiy diagonal to'liq 1).`
+                        : `Qarshi misol: x = ${refCE} uchun ${target}(${refCE}, ${refCE}) = 0.`
+                },
+                {
+                    name: "2. Simmetriklik",
+                    formula: `∀x ∀y (${target}(x, y) → ${target}(y, x))`,
+                    ok: symCE === null,
+                    reason: symCE === null
+                        ? `Matritsa asosiy diagonalga nisbatan simmetrik.`
+                        : `Qarshi misol: ${target}(${symCE[0]}, ${symCE[1]}) = 1, lekin ${target}(${symCE[1]}, ${symCE[0]}) = 0.`
+                },
+                {
+                    name: "3. Antisimmetriklik",
+                    formula: `∀x ∀y ((${target}(x,y) ∧ ${target}(y,x)) → x = y)`,
+                    ok: antiSymCE === null,
+                    reason: antiSymCE === null
+                        ? `Turli x ≠ y elementlar uchun ikki tomonlama munosabat mavjud emas.`
+                        : `Qarshi misol: ${antiSymCE[0]} ≠ ${antiSymCE[1]} bo'lsa-da, ${target}(${antiSymCE[0]},${antiSymCE[1]})=1 va ${target}(${antiSymCE[1]},${antiSymCE[0]})=1.`
+                },
+                {
+                    name: "4. Tranzitivlik",
+                    formula: `∀x ∀y ∀z ((${target}(x,y) ∧ ${target}(y,z)) → ${target}(x,z))`,
+                    ok: transCE === null,
+                    reason: transCE === null
+                        ? `Har qanday zanjir uchun o'tish xossasi bajariladi.`
+                        : `Qarshi misol: ${target}(${transCE[0]},${transCE[1]})=1 va ${target}(${transCE[1]},${transCE[2]})=1, lekin ${target}(${transCE[0]},${transCE[2]})=0.`
+                }
+            ];
+
+            document.getElementById('relation-properties-grid').innerHTML = props.map(p => `
+                <div class="p-4 rounded-xl border ${p.ok ? 'border-emerald-300/70 bg-emerald-50/50 dark:border-emerald-900 dark:bg-emerald-950/20' : 'border-rose-300/70 bg-rose-50/50 dark:border-rose-900 dark:bg-rose-950/20'} space-y-1.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-slate-900 dark:text-white">${p.name}</span>
+                        <span class="text-[11px] font-mono font-extrabold px-2 py-0.5 rounded ${p.ok ? 'bg-emerald-600 text-white' : 'bg-rose-600 text-white'}">
+                            ${p.ok ? 'BAJARILADI (1)' : 'BAJARILMAYDI (0)'}
+                        </span>
+                    </div>
+                    <div class="font-mono text-[11px] text-indigo-600 dark:text-indigo-400 font-semibold">${p.formula}</div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${p.reason}</p>
+                </div>
+            `).join('');
+
+            // Maxsus algebraik struktura aniqlash
+            const isEquiv = props[0].ok && props[1].ok && props[3].ok;
+            const isPartialOrder = props[0].ok && props[2].ok && props[3].ok;
+            let summaryText = `<strong>Algebraik tasnif (${target}(x, y) ⇔ ${predExpr}):</strong> `;
+            if (isEquiv && isPartialOrder) summaryText += "Bu munosabat bir vaqtning o'zida ham <strong>Ekvivalentlik</strong>, ham <strong>Qisman tartib</strong> munosabatidir (Identik tenglik).";
+            else if (isEquiv) summaryText += "Bu munosabat <strong>Ekvivalentlik munosabati</strong> (Refleksiv + Simmetrik + Tranzitiv) hisoblanadi va M to'plamni sinflarga ajratadi!";
+            else if (isPartialOrder) summaryText += "Bu munosabat <strong>Qisman tartib munosabati</strong> (Refleksiv + Antisimmetrik + Tranzitiv) hisoblanadi!";
+            else summaryText += "Umumiy binar munosabat (Ekvivalentlik yoki qisman tartib shartlarining barchasi birgalikda bajarilmadi).";
+
+            document.getElementById('relation-summary-banner').innerHTML = summaryText;
+        }
+
+        // =========================================================================
+        // 7. TENG KUCHLILIK VA DE MORGAN YANGILASH
+        // =========================================================================
+        function updateDeMorganPanel() {
+            const domain = parseDomain();
+            const fStr = document.getElementById('quantifier-formula').value.trim();
+            const container = document.getElementById('demorgan-output');
+            if (!domain.length || !fStr) return;
+
+            try {
+                const preds = {
+                    P: compilePredicate(document.getElementById('pred-p').value, 1),
+                    Q: compilePredicate(document.getElementById('pred-q').value, 1),
+                    B: compilePredicate(document.getElementById('pred-b').value, 2),
+                    R: compilePredicate(document.getElementById('pred-r').value, 2)
+                };
+                const origRes = parseAndEvaluateFormula(fStr, domain, preds);
+                const negatedFormula = negateFormulaSymbolic(fStr);
+                let negResVal = !origRes.value;
+                try {
+                    negResVal = parseAndEvaluateFormula(negatedFormula, domain, preds).value;
+                } catch (e) {}
+
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 font-mono text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+                            <div class="text-slate-400 text-[11px]">Asl formula (F):</div>
+                            <div class="font-bold text-slate-900 dark:text-white mt-1">${fStr}</div>
+                            <div class="mt-2">Qiymati: <span class="font-bold ${origRes.value ? 'text-emerald-600' : 'text-rose-600'}">${origRes.value ? '1 (ROST)' : "0 (YOLG'ON)"}</span></div>
+                        </div>
+                        <div class="p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900">
+                            <div class="text-rose-600 dark:text-rose-400 text-[11px]">Inkor qilingan formula (¬F):</div>
+                            <div class="font-bold text-slate-900 dark:text-white mt-1">${negatedFormula}</div>
+                            <div class="mt-2">Qiymati: <span class="font-bold ${negResVal ? 'text-emerald-600' : 'text-rose-600'}">${negResVal ? '1 (ROST)' : "0 (YOLG'ON)"}</span></div>
+                        </div>
+                    </div>
+                `;
+            } catch (e) {
+                container.innerHTML = `<div class="text-xs text-slate-500">De Morgan shaklini qurish uchun asosiy formulani to'g'ri kiriting.</div>`;
+            }
+        }
+
+        function setComparison(f1, f2) {
+            document.getElementById('comp-f1').value = f1;
+            document.getElementById('comp-f2').value = f2;
+            compareFormulas(true);
+        }
+
+        function compareFormulas(withSound = false) {
+            const domain = parseDomain();
+            const f1Str = document.getElementById('comp-f1').value.trim();
+            const f2Str = document.getElementById('comp-f2').value.trim();
+            const out = document.getElementById('comparison-result');
+            if (!domain.length) return;
+
+            try {
+                const preds = {
+                    P: compilePredicate(document.getElementById('pred-p').value, 1),
+                    Q: compilePredicate(document.getElementById('pred-q').value, 1),
+                    B: compilePredicate(document.getElementById('pred-b').value, 2),
+                    R: compilePredicate(document.getElementById('pred-r').value, 2)
+                };
+                const r1 = parseAndEvaluateFormula(f1Str, domain, preds).value;
+                const r2 = parseAndEvaluateFormula(f2Str, domain, preds).value;
+
+                const isEquiv = (r1 === r2);
+                const f1ImpF2 = (!r1) || r2;
+                const f2ImpF1 = (!r2) || r1;
+
+                if (withSound) playTone('click');
+
+                out.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <span class="font-bold truncate mr-2">F₁: ${f1Str}</span>
+                            <span class="px-2 py-0.5 rounded font-bold ${r1 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">${r1 ? '1' : '0'}</span>
+                        </div>
+                        <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                            <span class="font-bold truncate mr-2">F₂: ${f2Str}</span>
+                            <span class="px-2 py-0.5 rounded font-bold ${r2 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' : 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'}">${r2 ? '1' : '0'}</span>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1 font-mono text-xs">
+                        <span class="px-3 py-1.5 rounded-lg font-bold ${isEquiv ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'}">
+                            ${isEquiv ? '✓ M toʻplamda teng kuchli: F₁ ≡ F₂' : '✗ M toʻplamda teng kuchli EMAS: F₁ ≢ F₂'}
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            F₁ → F₂: <strong>${f1ImpF2 ? '1' : '0'}</strong>
+                        </span>
+                        <span class="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                            F₂ → F₁: <strong>${f2ImpF1 ? '1' : '0'}</strong>
+                        </span>
+                    </div>
+                `;
+            } catch (err) {
+                out.innerHTML = `<div class="text-xs text-rose-600 font-semibold">${err.message}</div>`;
+            }
+        }
+
+        // =========================================================================
+        // 8. INTERAKTIV BILIM SINOVI (QUIZ GENERATOR)
+        // =========================================================================
+        let quizState = { total: 0, correct: 0, currentAnswer: null, answered: false, explanation: '' };
+
+        function generateQuizQuestion() {
+            const domains = [
+                [1, 2, 3, 4],
+                [2, 3, 4, 5, 6],
+                [-2, -1, 0, 1, 2],
+                [1, 3, 5, 7]
+            ];
+            const predPairs = [
+                { pText: "x % 2 === 0", pLabel: "x — juft son", qText: "x > 2", qLabel: "x > 2" },
+                { pText: "isPrime(x)", pLabel: "x — tub son", qText: "isOdd(x)", qLabel: "x — toq son" },
+                { pText: "x * x <= 9", pLabel: "x² ≤ 9", qText: "x >= 0", qLabel: "x ≥ 0" }
+            ];
+            const formulas = [
+                "∀x (P(x) → Q(x))",
+                "∃x (P(x) ∧ Q(x))",
+                "∃!x (P(x) ∧ ¬Q(x))",
+                "∀x (P(x) ∨ Q(x))",
+                "∃x (¬P(x) → Q(x))"
+            ];
+
+            const d = domains[Math.floor(Math.random() * domains.length)];
+            const pr = predPairs[Math.floor(Math.random() * predPairs.length)];
+            const form = formulas[Math.floor(Math.random() * formulas.length)];
+
+            const preds = {
+                P: compilePredicate(pr.pText, 1),
+                Q: compilePredicate(pr.qText, 1),
+                B: (x, y) => x < y,
+                R: (x, y) => x <= y
+            };
+
+            const res = parseAndEvaluateFormula(form, d, preds);
+            quizState.currentAnswer = res.value;
+            quizState.answered = false;
+
+            const iP = d.filter(x => preds.P(x));
+            const iQ = d.filter(x => preds.Q(x));
+            quizState.explanation = `To'g'rilik sohalari: I_P = {${iP.join(', ') || '∅'}}, I_Q = {${iQ.join(', ') || '∅'}}. Shu sababli "${form}" ifodasi <strong>${res.value ? 'ROST (1)' : "YOLG'ON (0)"}</strong> qiymatga ega.`;
+
+            document.getElementById('quiz-card').innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex flex-wrap gap-2 font-mono text-xs">
+                        <span class="px-2.5 py-1 rounded-lg bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-200 font-bold">M = { ${d.join(', ')} }</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">P(x): ${pr.pLabel}</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">Q(x): ${pr.qLabel}</span>
+                    </div>
+                    <div class="p-4 rounded-xl bg-white dark:bg-slate-900 border-2 border-indigo-200 dark:border-indigo-900 text-center">
+                        <div class="text-xs text-slate-400 mb-1">Ushbu mantiqiy ifodaning qiymatini aniqlang:</div>
+                        <div class="font-mono text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">${form}</div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="submitQuizAnswer(true)" class="py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-mono font-bold text-sm shadow-sm transition">
+                            1 (ROST)
+                        </button>
+                        <button onclick="submitQuizAnswer(false)" class="py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-mono font-bold text-sm shadow-sm transition">
+                            0 (YOLG'ON)
+                        </button>
+                    </div>
+                    <div id="quiz-feedback" class="hidden p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed"></div>
+                </div>
+            `;
+        }
+
+        function submitQuizAnswer(userChoice) {
+            if (quizState.answered) return;
+            quizState.answered = true;
+            quizState.total++;
+            const isCorrect = (userChoice === quizState.currentAnswer);
+            if (isCorrect) quizState.correct++;
+
+            playTone(isCorrect ? 'true' : 'false');
+            document.getElementById('quiz-score').textContent = `Ball: ${quizState.correct} / ${quizState.total}`;
+
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+            fb.className = isCorrect
+                ? "p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-emerald-100/80 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-200"
+                : "p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed bg-rose-100/80 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-200";
+            fb.innerHTML = `<strong>${isCorrect ? '✓ Barakalla! Javobingiz toʻgʻri.' : '✗ Afsus, xato javob.'}</strong><br>${quizState.explanation}`;
+        }
+
+        // =========================================================================
+        // 9. ASOSIY HISOBLASH VA UI YANGILASH FUNKSIYALARI
+        // =========================================================================
+        function classifyPredicate(truthCount, totalCount) {
+            if (truthCount === totalCount) return { label: "Aynan rost (Tautologiya)", cls: "bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300" };
+            if (truthCount === 0) return { label: "Aynan yolg'on (Ziddiyat)", cls: "bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300" };
+            return { label: "Bajariluvchi", cls: "bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300" };
+        }
+
+        function boolBadge(val) {
+            return val
+                ? `<span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">1</span>`
+                : `<span class="inline-flex items-center px-2 py-0.5 rounded bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">0</span>`;
+        }
+
+        function renderMatrix(domain, predFn, containerId, hoverId, predName) {
+            let html = `<table class="w-full text-center border-collapse font-mono text-xs"><thead><tr>
+                <th class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">x \\ y</th>`;
+            for (const y of domain) {
+                html += `<th class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">${y}</th>`;
+            }
+            html += `</tr></thead><tbody>`;
+            const pairs = [];
+            for (const x of domain) {
+                html += `<tr><th class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">${x}</th>`;
+                for (const y of domain) {
+                    const val = predFn(x, y);
+                    if (val) pairs.push(`(${x}, ${y})`);
+                    const style = val
+                        ? 'bg-emerald-500/20 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300 font-bold hover:bg-emerald-500/40'
+                        : 'bg-rose-500/10 text-rose-700/70 dark:bg-rose-500/15 dark:text-rose-400/70 hover:bg-rose-500/25';
+                    html += `<td onmouseenter="document.getElementById('${hoverId}').textContent='${predName}(${x}, ${y}) = ${val ? '1 (ROST)' : "0 (YOLG'ON)"}'" class="p-2 border border-slate-200 dark:border-slate-800 cursor-crosshair transition ${style}">${val ? '1' : '0'}</td>`;
+                }
+                html += `</tr>`;
+            }
+            html += `</tbody></table>`;
+            document.getElementById(containerId).innerHTML = html;
+            return pairs;
+        }
+
+        function evaluateAll(withSound = false) {
+            const domain = parseDomain();
+            if (domain.length === 0) {
+                showToast("M to'plamga kamida bitta element kiriting!", "error");
+                return;
+            }
+
+            // Domain stats
+            const numVals = domain.filter(v => typeof v === 'number');
+            document.getElementById('domain-stats').innerHTML = `
+                <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold">|M|=${domain.length}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">|M×M|=${domain.length * domain.length}</span>
+            `;
+            document.getElementById('domain-minmax').innerHTML = numVals.length
+                ? `<span>min(M) = ${Math.min(...numVals)}, max(M) = ${Math.max(...numVals)}</span><span>Chekli diskret soha</span>`
+                : `<span>Simvolli to'plam</span><span>Chekli diskret soha</span>`;
+
+            try {
+                const P = compilePredicate(document.getElementById('pred-p').value, 1);
+                const Q = compilePredicate(document.getElementById('pred-q').value, 1);
+                const B = compilePredicate(document.getElementById('pred-b').value, 2);
+                const R = compilePredicate(document.getElementById('pred-r').value, 2);
+
+                // Unary tables & truth domains
+                const truthP = [], truthQ = [];
+                let rows = '';
+                for (const x of domain) {
+                    const pv = P(x), qv = Q(x);
+                    if (pv) truthP.push(x);
+                    if (qv) truthQ.push(x);
+                    rows += `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                        <td class="py-2 px-3 font-bold">${x}</td>
+                        <td class="py-2 px-3">${boolBadge(pv)}</td>
+                        <td class="py-2 px-3">${boolBadge(qv)}</td>
+                        <td class="py-2 px-3">${boolBadge(pv && qv)}</td>
+                        <td class="py-2 px-3">${boolBadge((!pv) || qv)}</td>
+                    </tr>`;
+                }
+                document.getElementById('unary-table-body').innerHTML = rows;
+                document.getElementById('truth-set-p').textContent = `I_P = { ${truthP.length ? truthP.join(', ') : '∅'} }`;
+                document.getElementById('truth-set-q').textContent = `I_Q = { ${truthQ.length ? truthQ.join(', ') : '∅'} }`;
+
+                // Binary matrices
+                const pairsB = renderMatrix(domain, B, 'binary-matrix-b-container', 'hover-info-b', 'B');
+                document.getElementById('binary-b-count').textContent = `|I_B| = ${pairsB.length} / ${domain.length * domain.length}`;
+                document.getElementById('truth-set-b').textContent = `I_B = { ${pairsB.length ? pairsB.join(', ') : '∅'} }`;
+
+                const pairsR = renderMatrix(domain, R, 'binary-matrix-r-container', 'hover-info-r', 'R');
+                document.getElementById('binary-r-count').textContent = `|I_R| = ${pairsR.length} / ${domain.length * domain.length}`;
+                document.getElementById('truth-set-r').textContent = `I_R = { ${pairsR.length ? pairsR.join(', ') : '∅'} }`;
+
+                // Classification badges
+                const cp = classifyPredicate(truthP.length, domain.length);
+                const cq = classifyPredicate(truthQ.length, domain.length);
+                const cb = classifyPredicate(pairsB.length, domain.length * domain.length);
+                const cr = classifyPredicate(pairsR.length, domain.length * domain.length);
+
+                const applyBadge = (id, info) => {
+                    const el = document.getElementById(id);
+                    el.textContent = info.label;
+                    el.className = `text-[10px] font-mono px-2 py-0.5 rounded font-semibold ${info.cls}`;
+                };
+                applyBadge('badge-class-p', cp);
+                applyBadge('badge-class-q', cq);
+                applyBadge('badge-class-b', cb);
+                applyBadge('badge-class-r', cr);
+
+                evaluateFormula(withSound);
+                analyzeBinaryRelation();
+                updateDeMorganPanel();
+                compareFormulas(false);
+
+            } catch (err) {
+                showToast(err.message, 'error');
+            }
+        }
+
+        function evaluateFormula(withSound = false) {
+            const domain = parseDomain();
+            if (!domain.length) return;
+            const formulaStr = document.getElementById('quantifier-formula').value.trim();
+            const resultCard = document.getElementById('result-card');
+            const verdictBadge = document.getElementById('verdict-badge');
+            const witnessBox = document.getElementById('witness-box');
+            const proofSteps = document.getElementById('proof-steps');
+
+            try {
+                const preds = {
+                    P: compilePredicate(document.getElementById('pred-p').value, 1),
+                    Q: compilePredicate(document.getElementById('pred-q').value, 1),
+                    B: compilePredicate(document.getElementById('pred-b').value, 2),
+                    R: compilePredicate(document.getElementById('pred-r').value, 2)
+                };
+                const tree = parseAndEvaluateFormula(formulaStr, domain, preds);
+                document.getElementById('evaluated-formula-display').textContent = formulaStr;
+
+                if (withSound) playTone(tree.value ? 'true' : 'false');
+
+                if (tree.value) {
+                    resultCard.className = "rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-3.5 transition-all";
+                    verdictBadge.className = "px-4 py-2 rounded-xl bg-emerald-600 text-white font-mono text-sm font-extrabold shadow-md flex items-center gap-2";
+                    verdictBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4"></i> ROST (1)`;
+                } else {
+                    resultCard.className = "rounded-2xl border-2 border-rose-500/40 bg-rose-50/40 dark:bg-rose-950/20 p-4 space-y-3.5 transition-all";
+                    verdictBadge.className = "px-4 py-2 rounded-xl bg-rose-600 text-white font-mono text-sm font-extrabold shadow-md flex items-center gap-2";
+                    verdictBadge.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4"></i> YOLG'ON (0)`;
+                }
+
+                // Guvoh / Qarshi misol / Yagona mavjudlik izohi
+                if (tree.type === '∀') {
+                    witnessBox.innerHTML = tree.value
+                        ? `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ Umumiy isbot:</span> M to'plamning barcha <strong>${domain.length}</strong> ta elementi uchun ichki formula <strong>ROST (1)</strong> qiymat oldi.`
+                        : `<span class="font-bold text-rose-700 dark:text-rose-400">✗ Qarshi misol (Counterexample):</span> <span class="font-mono font-bold bg-rose-100 dark:bg-rose-900/60 px-1.5 py-0.5 rounded">${tree.counterExample.varName} = ${tree.counterExample.val}</span> qiymatida ichki shart <strong>YOLG'ON (0)</strong> bo'ldi.`;
+                } else if (tree.type === '∃!') {
+                    const count = tree.witnesses.length;
+                    const vals = tree.witnesses.map(w => `${tree.varName}=${w.val}`).join(', ');
+                    witnessBox.innerHTML = tree.value
+                        ? `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ Yagona guvoh topildi (∃!):</span> M to'plamda shartni qanoatlantiruvchi <strong>aniq 1 ta</strong> element mavjud: <span class="font-mono font-bold bg-emerald-100 dark:bg-emerald-900/60 px-1.5 py-0.5 rounded">${vals}</span>.`
+                        : `<span class="font-bold text-rose-700 dark:text-rose-400">✗ Yagonalik sharti buzildi (∃!):</span> Shartni qanoatlantiruvchi elementlar soni <strong>${count} ta</strong> (${count === 0 ? 'birorta ham yoʻq' : vals}). Yagona mavjudlik uchun soni aniq 1 ta bo'lishi shart.`;
+                } else if (tree.type === '∃') {
+                    witnessBox.innerHTML = tree.value
+                        ? `<span class="font-bold text-emerald-700 dark:text-emerald-400">✓ Guvoh element (Witness):</span> Kamida bitta element — <span class="font-mono font-bold bg-emerald-100 dark:bg-emerald-900/60 px-1.5 py-0.5 rounded">${tree.witness.varName} = ${tree.witness.val}</span> uchun formula <strong>ROST (1)</strong>.`
+                        : `<span class="font-bold text-rose-700 dark:text-rose-400">✗ Mavjud emas:</span> M to'plamning hech bir elementi ichki shartni qanoatlantirmadi.`;
+                } else {
+                    witnessBox.innerHTML = `<span class="font-bold text-indigo-700 dark:text-indigo-400">Mantiqiy natija:</span> Murakkab formula yakuniy <strong>${tree.value ? 'ROST (1)' : "YOLG'ON (0)"}</strong> qiymatga ega.`;
+                }
+
+                proofSteps.innerHTML = renderProofTree(tree, 0);
+                updateDeMorganPanel();
+                lucide.createIcons();
+
+            } catch (err) {
+                verdictBadge.className = "px-4 py-2 rounded-xl bg-amber-600 text-white font-mono text-xs font-bold flex items-center gap-2";
+                verdictBadge.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4"></i> SINTAKSIS XATOSI`;
+                witnessBox.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-semibold">${err.message}</span>`;
+                proofSteps.innerHTML = `<div class="text-slate-500">Sintaksis namunasi: <code class="text-indigo-600">∀x (P(x) → Q(x))</code> yoki <code class="text-indigo-600">∀x ∃!y B(x, y)</code></div>`;
+                lucide.createIcons();
+            }
+        }
+
+        function renderProofTree(node, depth) {
+            const pad = depth * 14;
+            const statusIcon = node.value
+                ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">[1]</span>`
+                : `<span class="text-rose-600 dark:text-rose-400 font-bold">[0]</span>`;
+
+            if (node.type === '∀' || node.type === '∃' || node.type === '∃!') {
+                const desc = node.type === '∀' ? 'Barchasi uchun (∧)' : (node.type === '∃!' ? 'Aniq 1 tasi uchun (∃!)' : 'Kamida 1 tasi uchun (∨)');
+                const header = `<div style="padding-left:${pad}px" class="py-1 border-b border-slate-100 dark:border-slate-900">
+                    ${statusIcon} <span class="font-bold text-indigo-600 dark:text-indigo-400">${node.type}${node.varName}</span> (${node.body}) <span class="text-slate-400 text-[10px]">// ${desc}</span>
+                </div>`;
+                const childrenHtml = node.children.map((ch, i) => {
+                    const prefix = i === node.children.length - 1 ? '└─' : '├─';
+                    const st = ch.value ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">1</span>` : `<span class="text-rose-600 dark:text-rose-400 font-bold">0</span>`;
+                    if (['∀', '∃', '∃!'].includes(ch.trace.type)) {
+                        return `<div style="padding-left:${pad + 10}px" class="py-0.5 text-slate-700 dark:text-slate-300"><span class="text-slate-400">${prefix}</span> <strong>${node.varName}=${ch.val}</strong> ⇒ ${st}</div>${renderProofTree(ch.trace, depth + 2)}`;
+                    }
+                    return `<div style="padding-left:${pad + 10}px" class="py-0.5 text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                        <span class="text-slate-400">${prefix}</span> <strong>${node.varName}=${ch.val}:</strong> <span>${formatTraceInline(ch.trace)}</span> <span>⇒ ${st}</span>
+                    </div>`;
+                }).join('');
+                return header + childrenHtml;
+            }
+            return `<div style="padding-left:${pad}px" class="py-1">${statusIcon} ${formatTraceInline(node)}</div>`;
+        }
+
+        function formatTraceInline(node) {
+            if (!node) return '';
+            if (node.type === 'ATOM') return `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${node.label}=${node.value ? 1 : 0}</span>`;
+            if (node.type === '¬') return `¬(${formatTraceInline(node.inner)})`;
+            if (['∧', '∨', '→', '↔'].includes(node.type)) return `(${formatTraceInline(node.left)} ${node.type} ${formatTraceInline(node.right)})`;
+            return `${node.value ? 1 : 0}`;
+        }
+
+        // =========================================================================
+        // 10. REJIMLAR VA HISOBOTNI EKSPORT QILISH (.TXT)
+        // =========================================================================
+        function switchMainMode(mode) {
+            ['analyzer', 'relations', 'comparator', 'quiz'].forEach(m => {
+                document.getElementById(`mode-${m}`).classList.toggle('hidden', m !== mode);
+                const btn = document.getElementById(`nav-${m}`);
+                btn.className = m === mode
+                    ? "px-3.5 py-2 rounded-xl bg-indigo-600 text-white shadow-sm flex items-center gap-1.5 shrink-0 transition"
+                    : "px-3.5 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800 flex items-center gap-1.5 shrink-0 transition";
+            });
+            playTone('click');
+            if (mode === 'quiz' && quizState.total === 0) generateQuizQuestion();
+        }
+
+        function switchTruthTab(tab) {
+            const views = { 'unary': 'view-unary', 'binary-b': 'view-binary-b', 'binary-r': 'view-binary-r' };
+            const btns = { 'unary': 'tab-unary-btn', 'binary-b': 'tab-binary-b-btn', 'binary-r': 'tab-binary-r-btn' };
+            for (const key of Object.keys(views)) {
+                document.getElementById(views[key]).classList.toggle('hidden', key !== tab);
+                document.getElementById(btns[key]).className = key === tab
+                    ? "px-2.5 py-1 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition"
+                    : "px-2.5 py-1 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
+            }
+        }
+
         function renderPresets() {
-            const container = document.getElementById('presets-container');
-            container.innerHTML = PRESETS.map((item, idx) => `
-                <button onclick="loadPreset(${idx})" class="text-left p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 hover:bg-indigo-50/70 dark:bg-slate-800/40 dark:hover:bg-indigo-950/40 hover:border-indigo-300 dark:hover:border-indigo-800 transition group">
-                    <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
-                        ${item.title}
-                    </div>
-                    <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 truncate">
-                        ${item.desc}
-                    </div>
-                    <div class="mt-1.5 font-mono text-[11px] font-semibold text-indigo-600 dark:text-indigo-400">
-                        ${item.formula}
-                    </div>
+            document.getElementById('presets-container').innerHTML = PRESETS.map((item, idx) => `
+                <button onclick="loadPreset(${idx})" class="text-left p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/70 hover:bg-indigo-50/70 dark:bg-slate-800/40 dark:hover:bg-indigo-950/40 hover:border-indigo-300 transition group">
+                    <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate">${item.title}</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate mt-0.5">${item.desc}</div>
+                    <div class="mt-1 font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400 truncate">${item.formula}</div>
                 </button>
             `).join('');
         }
@@ -824,284 +1497,87 @@
             document.getElementById('pred-p').value = p.p;
             document.getElementById('pred-q').value = p.q;
             document.getElementById('pred-b').value = p.b;
+            document.getElementById('pred-r').value = p.r;
             document.getElementById('quantifier-formula').value = p.formula;
-            evaluateAll();
-            showToast(`"${p.title}" misoli yuklandi`);
+            evaluateAll(true);
+            showToast(`"${p.title}" shabloni yuklandi`);
         }
 
-        function setDomain(val) {
-            document.getElementById('domain-input').value = val;
-            evaluateAll();
-        }
-
-        function setPred(id, val) {
-            document.getElementById(id).value = val;
-            evaluateAll();
-        }
-
-        function setFormula(val) {
-            document.getElementById('quantifier-formula').value = val;
-            evaluateFormula();
-        }
-
+        function setDomain(val) { document.getElementById('domain-input').value = val; evaluateAll(true); }
+        function setPred(id, val) { document.getElementById(id).value = val; evaluateAll(true); }
+        function setFormula(val) { document.getElementById('quantifier-formula').value = val; evaluateFormula(true); }
         function insertSymbol(sym) {
             const input = document.getElementById('quantifier-formula');
-            const start = input.selectionStart;
-            const end = input.selectionEnd;
-            const text = input.value;
-            input.value = text.slice(0, start) + sym + text.slice(end);
+            const s = input.selectionStart, e = input.selectionEnd;
+            input.value = input.value.slice(0, s) + sym + input.value.slice(e);
             input.focus();
-            input.selectionStart = input.selectionEnd = start + sym.length;
+            input.selectionStart = input.selectionEnd = s + sym.length;
         }
 
-        function clearFormula() {
-            const input = document.getElementById('quantifier-formula');
-            input.value = '';
-            input.focus();
-        }
-
-        function switchTruthTab(tab) {
-            const unaryView = document.getElementById('view-unary');
-            const binaryView = document.getElementById('view-binary');
-            const unaryBtn = document.getElementById('tab-unary-btn');
-            const binaryBtn = document.getElementById('tab-binary-btn');
-
-            if (tab === 'unary') {
-                unaryView.classList.remove('hidden');
-                binaryView.classList.add('hidden');
-                unaryBtn.className = "px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition";
-                binaryBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
-            } else {
-                unaryView.classList.add('hidden');
-                binaryView.classList.remove('hidden');
-                binaryBtn.className = "px-3 py-1.5 rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition";
-                unaryBtn.className = "px-3 py-1.5 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition";
-            }
-        }
-
-        function boolBadge(val) {
-            return val
-                ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-bold">1 (Rost)</span>`
-                : `<span class="inline-flex items-center px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300 font-bold">0 (Yolg'on)</span>`;
-        }
-
-        function evaluateAll() {
+        function exportTxtReport() {
+            const author = document.getElementById('author-name').value.trim() || "Ko'rsatilmagan";
             const domain = parseDomain();
-            document.getElementById('domain-cardinality').textContent = `|M| = ${domain.length}`;
+            const pExpr = document.getElementById('pred-p').value;
+            const qExpr = document.getElementById('pred-q').value;
+            const bExpr = document.getElementById('pred-b').value;
+            const rExpr = document.getElementById('pred-r').value;
+            const formula = document.getElementById('quantifier-formula').value;
+            const verdict = document.getElementById('verdict-badge').textContent.trim();
+            const ip = document.getElementById('truth-set-p').textContent;
+            const iq = document.getElementById('truth-set-q').textContent;
+            const ib = document.getElementById('truth-set-b').textContent;
+            const ir = document.getElementById('truth-set-r').textContent;
+            const stepsText = document.getElementById('proof-steps').innerText;
 
-            if (domain.length === 0) {
-                showToast("Iltimos, M to'plamga kamida bitta element kiriting!", "error");
-                return;
-            }
+            const report = [
+                "====================================================================",
+                "PREDIKATLAR ALGEBRASI VA KVANTORLI IFODALAR TAHLILI HISOBOTI",
+                "====================================================================",
+                `Talaba / Muallif : ${author}`,
+                `Sana             : ${new Date().toLocaleString('uz-UZ')}`,
+                `Muhokama sohasi  : M = { ${domain.join(', ')} } (|M| = ${domain.length})`,
+                "",
+                "1. PREDIKATLAR VA ULARNING TO'G'RILIK SOHALARI:",
+                `   P(x) ⇔ ${pExpr}  ==>  ${ip}`,
+                `   Q(x) ⇔ ${qExpr}  ==>  ${iq}`,
+                `   B(x, y) ⇔ ${bExpr}  ==>  ${ib}`,
+                `   R(x, y) ⇔ ${rExpr}  ==>  ${ir}`,
+                "",
+                "2. KVANTORLI MANTIQIY IFODA TAHLILI:",
+                `   Formula          : F = ${formula}`,
+                `   Yakuniy qiymati  : ${verdict}`,
+                `   De Morgan inkori : ¬F ≡ ${negateFormulaSymbolic(formula)}`,
+                "",
+                "3. QADAMMA-QADAM MANTIQIY YOYILMA:",
+                stepsText,
+                "===================================================================="
+            ].join("\n");
 
-            try {
-                const P = compileUnaryPredicate(document.getElementById('pred-p').value);
-                const Q = compileUnaryPredicate(document.getElementById('pred-q').value);
-                const B = compileBinaryPredicate(document.getElementById('pred-b').value);
-
-                // 1. Unary Truth Domains & Table
-                const truthSetP = [];
-                const truthSetQ = [];
-                const tbody = document.getElementById('unary-table-body');
-                let rowsHtml = '';
-
-                for (const x of domain) {
-                    const pVal = P(x);
-                    const qVal = Q(x);
-                    if (pVal) truthSetP.push(x);
-                    if (qVal) truthSetQ.push(x);
-
-                    const andVal = pVal && qVal;
-                    const impVal = (!pVal) || qVal;
-
-                    rowsHtml += `
-                        <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
-                            <td class="py-2 px-3 font-bold text-slate-900 dark:text-white">${x}</td>
-                            <td class="py-2 px-3">${boolBadge(pVal)}</td>
-                            <td class="py-2 px-3">${boolBadge(qVal)}</td>
-                            <td class="py-2 px-3">${boolBadge(andVal)}</td>
-                            <td class="py-2 px-3">${boolBadge(impVal)}</td>
-                        </tr>
-                    `;
-                }
-
-                tbody.innerHTML = rowsHtml;
-                document.getElementById('truth-set-p').textContent = `I_P = { ${truthSetP.length ? truthSetP.join(', ') : '∅'} }`;
-                document.getElementById('truth-set-q').textContent = `I_Q = { ${truthSetQ.length ? truthSetQ.join(', ') : '∅'} }`;
-
-                // 2. Binary Truth Domain & 2D Matrix
-                const truthPairs = [];
-                let matrixHtml = `<table class="w-full text-center border-collapse font-mono text-xs"><thead><tr>
-                    <th class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-500">x \\ y</th>`;
-                for (const y of domain) {
-                    matrixHtml += `<th class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">${y}</th>`;
-                }
-                matrixHtml += `</tr></thead><tbody>`;
-
-                for (const x of domain) {
-                    matrixHtml += `<tr><th class="p-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">${x}</th>`;
-                    for (const y of domain) {
-                        const bVal = B(x, y);
-                        if (bVal) truthPairs.push(`(${x}, ${y})`);
-                        const cellStyle = bVal
-                            ? 'bg-emerald-500/20 text-emerald-800 dark:bg-emerald-500/25 dark:text-emerald-300 font-bold'
-                            : 'bg-rose-500/10 text-rose-700/70 dark:bg-rose-500/15 dark:text-rose-400/70';
-                        matrixHtml += `<td class="p-2 border border-slate-200 dark:border-slate-800 ${cellStyle}" title="B(${x}, ${y}) = ${bVal ? 1 : 0}">${bVal ? '1' : '0'}</td>`;
-                    }
-                    matrixHtml += `</tr>`;
-                }
-                matrixHtml += `</tbody></table>`;
-
-                document.getElementById('binary-matrix-container').innerHTML = matrixHtml;
-                document.getElementById('binary-count-badge').textContent = `|I_B| = ${truthPairs.length} / ${domain.length * domain.length}`;
-                document.getElementById('truth-set-b').textContent = `I_B = { ${truthPairs.length ? truthPairs.join(', ') : '∅'} }`;
-
-                // 3. Kvantorli formulani ham baholash
-                evaluateFormula();
-
-            } catch (err) {
-                showToast(err.message, 'error');
-            }
+            const blob = new Blob([report], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "Predikatlar_Tahlili_Hisobot.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+            playTone('true');
+            showToast("Hisobot .txt formatida yuklab olindi!");
         }
 
-        function evaluateFormula() {
-            const domain = parseDomain();
-            if (domain.length === 0) return;
-
-            const formulaStr = document.getElementById('quantifier-formula').value.trim();
-            const resultCard = document.getElementById('result-card');
-            const verdictBadge = document.getElementById('verdict-badge');
-            const formulaDisplay = document.getElementById('evaluated-formula-display');
-            const witnessBox = document.getElementById('witness-box');
-            const proofSteps = document.getElementById('proof-steps');
-
-            try {
-                const P = compileUnaryPredicate(document.getElementById('pred-p').value);
-                const Q = compileUnaryPredicate(document.getElementById('pred-q').value);
-                const B = compileBinaryPredicate(document.getElementById('pred-b').value);
-
-                const tree = parseAndEvaluateQuantifiedFormula(formulaStr, domain, P, Q, B);
-                formulaDisplay.textContent = formulaStr;
-
-                if (tree.value) {
-                    resultCard.className = "rounded-2xl border-2 border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-950/20 p-4 sm:p-5 space-y-4 transition-all";
-                    verdictBadge.className = "px-4 py-2 rounded-xl bg-emerald-600 text-white font-mono text-sm sm:text-base font-extrabold shadow-md flex items-center gap-2";
-                    verdictBadge.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i> ROST (1)`;
-                } else {
-                    resultCard.className = "rounded-2xl border-2 border-rose-500/40 bg-rose-50/50 dark:bg-rose-950/20 p-4 sm:p-5 space-y-4 transition-all";
-                    verdictBadge.className = "px-4 py-2 rounded-xl bg-rose-600 text-white font-mono text-sm sm:text-base font-extrabold shadow-md flex items-center gap-2";
-                    verdictBadge.innerHTML = `<i data-lucide="x-circle" class="w-5 h-5"></i> YOLG'ON (0)`;
-                }
-
-                // Guvoh yoki qarshi misol izohi
-                if (tree.type === '∀') {
-                    if (tree.value) {
-                        witnessBox.innerHTML = `<span class="font-semibold text-emerald-700 dark:text-emerald-400">✓ Isbot (Ixtiyoriylik):</span> <span class="font-mono">M</span> to'plamning barcha <span class="font-mono font-bold">${domain.length}</span> ta elementi (<span class="font-mono">${tree.varName} ∈ {${domain.join(', ')}}</span>) uchun ichki ifoda <strong>ROST (1)</strong> qiymat qabul qildi.`;
-                    } else {
-                        const ce = tree.counterExample;
-                        witnessBox.innerHTML = `<span class="font-semibold text-rose-700 dark:text-rose-400">✗ Qarshi misol (Counterexample):</span> <span class="font-mono font-bold bg-rose-100 dark:bg-rose-900/60 px-1.5 py-0.5 rounded">${ce.varName} = ${ce.val}</span> qiymatida ifoda <strong>YOLG'ON (0)</strong> bo'lgani sababli umumiy <span class="font-mono">∀${tree.varName}</span> mulohaza yolg'ondir.`;
-                    }
-                } else if (tree.type === '∃') {
-                    if (tree.value) {
-                        const w = tree.witness;
-                        witnessBox.innerHTML = `<span class="font-semibold text-emerald-700 dark:text-emerald-400">✓ Guvoh element (Witness):</span> Kamida bitta element — <span class="font-mono font-bold bg-emerald-100 dark:bg-emerald-900/60 px-1.5 py-0.5 rounded">${w.varName} = ${w.val}</span> uchun ifoda <strong>ROST (1)</strong> bo'lgani sababli <span class="font-mono">∃${tree.varName}</span> mulohaza rostdir.`;
-                    } else {
-                        witnessBox.innerHTML = `<span class="font-semibold text-rose-700 dark:text-rose-400">✗ Mavjudlik rad etildi:</span> <span class="font-mono">M = {${domain.join(', ')}}</span> to'plamida ichki shartni qanoatlantiruvchi birorta ham <span class="font-mono">${tree.varName}</span> elementi topilmadi.`;
-                    }
-                } else {
-                    witnessBox.innerHTML = `<span class="font-semibold text-indigo-700 dark:text-indigo-400">Mantiqiy natija:</span> Murakkab mantiqiy formula <span class="font-mono font-bold">${formulaStr}</span> berilgan muhokama sohasida <strong>${tree.value ? 'ROST (1)' : "YOLG'ON (0)"}</strong> qiymatga ega.`;
-                }
-
-                // Qadamma-qadam yoyilma daraxtini chizish
-                proofSteps.innerHTML = renderProofTree(tree, 0);
-                lucide.createIcons();
-
-            } catch (err) {
-                verdictBadge.className = "px-4 py-2 rounded-xl bg-amber-600 text-white font-mono text-sm font-bold flex items-center gap-2";
-                verdictBadge.innerHTML = `<i data-lucide="alert-triangle" class="w-5 h-5"></i> SINTAKSIS XATOSI`;
-                witnessBox.innerHTML = `<span class="text-rose-600 dark:text-rose-400 font-semibold">${err.message}</span>`;
-                proofSteps.innerHTML = `<div class="text-slate-500">Iltimos, formula sintaksisini tekshiring. Masalan: <code class="text-indigo-600">∀x (P(x) → Q(x))</code> yoki <code class="text-indigo-600">∀x ∃y B(x, y)</code></div>`;
-                lucide.createIcons();
-            }
-        }
-
-        function renderProofTree(node, depth) {
-            const pad = depth * 16;
-            const statusIcon = node.value
-                ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">[1]</span>`
-                : `<span class="text-rose-600 dark:text-rose-400 font-bold">[0]</span>`;
-
-            if (node.type === '∀' || node.type === '∃') {
-                const connector = node.type === '∀' ? '∧' : '∨';
-                const header = `
-                    <div style="padding-left: ${pad}px" class="py-1 border-b border-slate-100 dark:border-slate-900">
-                        ${statusIcon} <span class="font-bold text-indigo-600 dark:text-indigo-400">${node.type}${node.varName}</span> (${node.body})
-                        <span class="text-slate-400 text-[11px]">// ${node.type === '∀' ? 'Barchasi uchun (∧)' : 'Kamida bittasi uchun (∨)'}</span>
-                    </div>
-                `;
-                const childrenHtml = node.children.map((ch, i) => {
-                    const prefix = i === node.children.length - 1 ? '└─' : '├─';
-                    const childStatus = ch.value
-                        ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">1</span>`
-                        : `<span class="text-rose-600 dark:text-rose-400 font-bold">0</span>`;
-                    
-                    // Agar ichki tugun yana kvantor bo'lsa, rekursiv ochamiz
-                    if (ch.trace.type === '∀' || ch.trace.type === '∃') {
-                        return `
-                            <div style="padding-left: ${pad + 12}px" class="py-0.5 text-slate-700 dark:text-slate-300">
-                                <span class="text-slate-400">${prefix}</span> <span class="font-bold">${node.varName} = ${ch.val}</span> ⇒ ${childStatus}
-                            </div>
-                            ${renderProofTree(ch.trace, depth + 2)}
-                        `;
-                    } else {
-                        return `
-                            <div style="padding-left: ${pad + 12}px" class="py-0.5 text-slate-700 dark:text-slate-300 flex items-center gap-2">
-                                <span class="text-slate-400">${prefix}</span>
-                                <span class="font-bold text-slate-900 dark:text-white">${node.varName} = ${ch.val}:</span>
-                                <span>${formatTraceInline(ch.trace)}</span>
-                                <span>⇒ ${childStatus}</span>
-                            </div>
-                        `;
-                    }
-                }).join('');
-                return header + childrenHtml;
-            }
-
-            return `<div style="padding-left: ${pad}px" class="py-1">${statusIcon} ${formatTraceInline(node)}</div>`;
-        }
-
-        function formatTraceInline(node) {
-            if (!node) return '';
-            if (node.type === 'ATOM') {
-                return `<span class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">${node.label}=${node.value ? 1 : 0}</span>`;
-            }
-            if (node.type === '¬') {
-                return `¬(${formatTraceInline(node.inner)})`;
-            }
-            if (['∧', '∨', '→', '↔'].includes(node.type)) {
-                return `(${formatTraceInline(node.left)} ${node.type} ${formatTraceInline(node.right)})`;
-            }
-            return `${node.value ? 1 : 0}`;
-        }
-
-        // ==========================================
-        // 6. DARK MODE VA INITIALIZATION
-        // ==========================================
-        const themeToggle = document.getElementById('theme-toggle');
-        themeToggle.addEventListener('click', () => {
+        // Theme & Listeners
+        document.getElementById('theme-toggle').addEventListener('click', () => {
             document.documentElement.classList.toggle('dark');
         });
 
-        // Enter bosilganda hisoblash
-        ['domain-input', 'pred-p', 'pred-q', 'pred-b', 'quantifier-formula'].forEach(id => {
+        ['domain-input', 'pred-p', 'pred-q', 'pred-b', 'pred-r', 'quantifier-formula'].forEach(id => {
             document.getElementById(id).addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') evaluateAll();
+                if (e.key === 'Enter') evaluateAll(true);
             });
         });
 
         window.addEventListener('DOMContentLoaded', () => {
             renderPresets();
-            evaluateAll();
+            evaluateAll(false);
             lucide.createIcons();
         });
     </script>
